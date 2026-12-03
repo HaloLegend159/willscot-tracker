@@ -43,16 +43,27 @@ This site runs on GitHub Pages (free hosting for the page) and Firebase (logins 
 1. On the site, tap **Users**, then **Load data file**, and pick `willscot-data.json`. This loads 23 jobs, 11 leads, 15 follow-up tasks (all in the Unassigned queue) and the schedule notes.
 2. Afterward, keep that file somewhere private, or delete it.
 
-## 7. Add your team
+## 7. Add your team and choose what each person sees
 
 Send people the site link. They sign in with Google or create an email account, then wait at "Almost there." Open **Users** and set each person's role:
 
 | Role    | Can do |
 |---------|--------|
-| Viewer  | See jobs, notes, totals and tasks; export PDFs; mark their own tasks done |
-| Editor  | Everything a Viewer can, plus add, edit and delete jobs and notes, and assign tasks |
-| Admin   | Everything an Editor can, plus approve users, change roles, load data and download backups |
+| Viewer  | Look at whatever their access allows. Can finish tasks assigned to them, and fill in a job detail they're asked for |
+| Editor  | Everything a Viewer can, plus add and change what their access allows, and assign tasks (needs "Everyone's tasks") |
+| Admin   | Everything: all jobs, all money, users, access, workflows, data loading and backups |
 | Removed | Nothing. The account is blocked and can't sign up again |
+
+**Viewers and Editors start out seeing nothing.** Under each person, open **Access** and tick:
+
+- **Sections:** Jobs list, Dollar amounts and totals, Costs and gross profit, Everyone's tasks, Schedule and notes, PDF export.
+- **Which jobs:** by purchasing group (A-74 Omaha / Fremont, A-60 Minneapolis, B-21 Des Moines), jobs with no group, and Leads.
+
+Changes take effect on their screen right away. This is enforced by the database rules, not just hidden on the page: the dollar amounts and the costs are stored in separate records (`amounts` and `costs`), and Firebase refuses to send them to anyone without that access. A person always sees tasks assigned to them, even without "Everyone's tasks."
+
+Two things to know:
+- The job **notes** field is plain text. If a note mentions a dollar figure, anyone who can see that job can read it.
+- PDF export only exports what the person can already see.
 
 You can't change your own role from the page, so you can't lock yourself out by accident. Every job shows who saved it last and when.
 
@@ -64,6 +75,10 @@ The **Tasks** tab lets Editors and Admins assign a task to anyone who's been app
 - **Viewers** can't create tasks, but they can mark their own tasks done.
 - **Job cards** list that job's tasks and have an **Add task for this job** button.
 - **Overdue** tasks are shown in red.
+
+**Workflows (chained tasks).** Under **Users > Workflows > New workflow**, build a list of steps. For each step you set what to do (a message, or "ask for a job detail" such as the invoice sent date), its priority, an optional due date counted in days from when it starts, and the people who handle it. If you pick several people, they take turns.
+
+You can start a workflow on a job in two ways: open the job and tap **Start workflow**, or tick **Start automatically on every new job** (optionally only for certain groups). When someone finishes a step, the next step is created for the same job and sent to that step's people, with an email if alerts are on. This continues until the last step is done or the job is marked closed. Viewers can hand a step on too, and the rules only let them create the exact next step the workflow defines.
 
 Each task also has a **priority** (Low, Normal, High or Urgent). Urgent and High tasks sort to the top and get a colored tag.
 

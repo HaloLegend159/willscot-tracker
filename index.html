@@ -21,6 +21,11 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .sync{font-size:13px;color:var(--mute)}.warn{color:var(--bill);font-size:14px}
 .f label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .f input,.f select,.f textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+body.noamt .c-amt,body.nocost .c-cost,body.nojobs .c-jobs,body.nonotes .c-notes,body.nopdf .c-pdf{display:none!important}
+.perm{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0 4px;grid-column:1/-1}
+.perm summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+.perm label{display:flex;gap:8px;align-items:center;min-height:36px}.perm input{width:20px;height:20px;accent-color:var(--acc)}
+.perm .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* sign-in */
@@ -143,7 +148,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
    <div class="who">
     <span id="me"></span><span class="role" id="myRole"></span>
     <button class="btn" id="adminBtn" hidden>Users</button>
-    <button class="btn" id="pdfBtn">Export PDF</button>
+    <button class="btn c-pdf" id="pdfBtn">Export PDF</button>
     <button class="btn pri" id="addBtn" hidden>New job</button>
     <button class="btn" id="outBtn">Sign out</button>
    </div>
@@ -152,9 +157,10 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
  </div>
 </header>
 <div id="jobsView">
+<p class="band empty" id="noJobs" hidden>You don't have access to any jobs yet. Ask an admin to turn on the sections you need.</p>
 <main class="band" style="padding-top:0">
  <div class="wrap">
-  <div class="tot">
+  <div class="tot c-amt">
    <div><b id="tAll">—</b><span>Total on POs</span></div>
    <div><b id="tPaid">—</b><span>Paid</span></div>
    <div class="o"><b id="tOut">—</b><span>Invoiced, not paid</span></div>
@@ -166,13 +172,13 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
    <select id="sort" aria-label="Sort"><option value="est">Newest estimate first</option><option value="work">Newest work first</option><option value="amt">Largest amount first</option><option value="po">Job name</option></select>
   </div>
   <div class="scroll">
-   <table class="stack"><thead><tr><th>Job</th><th>Status</th><th>Group</th><th>Contact</th><th>Work / location</th><th>Estimate</th><th>Completed</th><th>Invoiced</th><th>Paid</th><th class="num">Amount</th><th class="num">Gross profit</th></tr></thead>
+   <table class="stack"><thead><tr><th>Job</th><th>Status</th><th>Group</th><th>Contact</th><th>Work / location</th><th>Estimate</th><th>Completed</th><th>Invoiced</th><th>Paid</th><th class="num c-amt">Amount</th><th class="num c-cost">Gross profit</th></tr></thead>
    <tbody id="rows"></tbody></table>
   </div>
   <div class="empty" id="empty" hidden></div>
  </div>
 </main>
-<section class="band notes" style="border-top:1px solid var(--line)">
+<section class="band notes c-notes" style="border-top:1px solid var(--line)">
  <div class="wrap" style="max-width:820px;margin-left:max(0px,calc((100% - 1240px)/2))">
   <h2>Schedule and notes</h2>
   <textarea id="notes" aria-label="Shared notes" placeholder="Crew schedule, reminders, anything the team should see."></textarea>
@@ -213,24 +219,25 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
     <div class="f full"><label for="f_location">Location</label><input id="f_location" name="location"></div>
     <div class="f"><label for="f_estPay">Expected payment date</label><input id="f_estPay" name="estPay" type="date"></div>
    </div>
-   <div class="sec">Money</div>
+   <div class="sec c-amt">Money</div>
    <div class="grid">
-    <div class="f full"><label for="f_amount">Job total (PO amount)</label><input id="f_amount" name="amount" inputmode="decimal"></div>
-    <div class="f"><label for="f_materials">Materials cost</label><input id="f_materials" name="materials" inputmode="decimal"></div>
-    <div class="f"><label for="f_labor">Labor cost</label><input id="f_labor" name="labor" inputmode="decimal"></div>
-    <div class="f"><label for="f_inspection">In-house inspection cost</label><input id="f_inspection" name="inspection" inputmode="decimal"></div>
-    <div class="f"><label for="f_other">Other expenses</label><input id="f_other" name="other" inputmode="decimal"></div>
+    <div class="f full c-amt"><label for="f_amount">Job total (PO amount)</label><input id="f_amount" name="amount" inputmode="decimal"></div>
+    <div class="f c-cost"><label for="f_materials">Materials cost</label><input id="f_materials" name="materials" inputmode="decimal"></div>
+    <div class="f c-cost"><label for="f_labor">Labor cost</label><input id="f_labor" name="labor" inputmode="decimal"></div>
+    <div class="f c-cost"><label for="f_inspection">In-house inspection cost</label><input id="f_inspection" name="inspection" inputmode="decimal"></div>
+    <div class="f c-cost"><label for="f_other">Other expenses</label><input id="f_other" name="other" inputmode="decimal"></div>
    </div>
-   <div class="res"><div><b id="rExp">—</b><span>Expenses total</span></div><div><b id="rGp">—</b><span>Gross profit</span></div><div><b id="rPct">—</b><span>Margin</span></div></div>
+   <div class="res c-cost"><div><b id="rExp">—</b><span>Expenses total</span></div><div><b id="rGp">—</b><span>Gross profit</span></div><div><b id="rPct">—</b><span>Margin</span></div></div>
    <div class="sec">Folder checklist</div>
    <div id="stages"></div>
    <div class="sec">Notes</div>
    <div class="f"><textarea id="f_notes" name="notes" rows="4" aria-label="Job notes"></textarea></div>
    </fieldset>
-   <div id="jobTaskWrap"><div class="sec">Tasks</div><div class="jt" id="jobTasks"></div><button class="btn" type="button" id="jobTaskBtn" style="margin-top:10px">Add task for this job</button></div>
+   <div id="jobTaskWrap"><div class="sec">Tasks</div><div class="jt" id="jobTasks"></div><button class="btn" type="button" id="jobTaskBtn" style="margin-top:10px">Add task for this job</button>
+    <div class="row" id="wfStart" hidden><select id="wfPick" aria-label="Workflow" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);flex:1 1 200px"></select><button class="btn" type="button" id="wfGo">Start workflow</button></div></div>
    <div class="act">
     <button class="btn pri" type="submit" id="saveBtn">Save job</button>
-    <button class="btn" type="button" id="jobPdf">Job PDF</button>
+    <button class="btn c-pdf" type="button" id="jobPdf">Job PDF</button>
     <button class="btn" type="button" id="delBtn">Delete</button>
     <span class="warn" id="formMsg"></span>
    </div>
@@ -271,12 +278,29 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
  </div>
 </div>
 
+<!-- Workflow editor -->
+<div class="ov" id="wov" hidden>
+ <div class="pan" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="ph"><div><h2 id="wTitle">Workflow</h2><span class="sync">Steps run in order, one after another.</span></div><button class="btn" id="wfClose">Back</button></div>
+  <div class="f"><label for="wfName">Name</label><input id="wfName" maxlength="120" placeholder="e.g. Roof job: inspection to payment"></div>
+  <label class="row"><input type="checkbox" id="wfAuto" style="width:22px;height:22px;accent-color:var(--acc)"> Start automatically on every new job</label>
+  <div class="perm"><span class="sync">Only start automatically for these groups (none ticked = all):</span><div class="pg" id="wfGroups"></div></div>
+  <div id="wfSteps"></div>
+  <div class="row"><button class="btn" id="wfAdd">Add step</button></div>
+  <div class="act"><button class="btn pri" id="wfSave">Save workflow</button><button class="btn" id="wfDel">Delete workflow</button><span class="warn" id="wfMsg"></span></div>
+ </div>
+</div>
+
 <!-- Admin panel -->
 <div class="ov" id="adm" hidden>
  <div class="pan" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="ph"><div><h2 id="aTitle">Users</h2><span class="sync">Approve people and set what they can do.</span></div><button class="btn" id="admClose">Close</button></div>
-  <p class="sync"><b>Viewer</b> can look. <b>Editor</b> can add and change jobs. <b>Admin</b> can also manage users. <b>Removed</b> blocks the account.</p>
+  <p class="sync">Viewers and Editors start with <b>no access</b>. Open <b>Access</b> under each person and tick what they can see. Editors can change only what they can see. <b>Viewer</b> can look. <b>Editor</b> can add and change jobs. <b>Admin</b> can also manage users. <b>Removed</b> blocks the account.</p>
   <div id="users"></div>
+  <div class="sec">Workflows</div>
+  <p class="sync">A chain of steps for a job. When someone finishes a step, the next step is created and sent to that step's people, until the last step is done or the job is closed.</p>
+  <div id="wfList"></div>
+  <div class="row"><button class="btn" id="wfNew">New workflow</button></div>
   <div class="sec">Auto-assign tasks</div>
   <p class="sync">Pick who's in the rotation. When a task is set to "Auto-assign", it goes to the next person in line, round-robin. You can also hand out everything in the Unassigned queue at once.</p>
   <label class="row" style="margin-top:0"><input type="checkbox" id="autoOn" style="width:22px;height:22px;accent-color:var(--acc)"> Turn on auto-assign</label>
@@ -299,7 +323,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 import { firebaseConfig, siteTitle } from "./config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, collection, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, getDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, collection, query, where, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, getDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = id => document.getElementById(id);
 document.title = siteTitle; document.querySelectorAll(".ttl").forEach(e => e.textContent = siteTitle);
@@ -321,6 +345,11 @@ const FIELDS=[...STAGES.map(([k,l])=>({k,l:l+" date",g:"stage",t:"date"})),
   {k:"inspection",l:"In-house inspection cost",g:"top",t:"money"},{k:"other",l:"Other expenses",g:"top",t:"money"},
   {k:"po",l:"PO number(s)",g:"top",t:"text"},{k:"invoiceNo",l:"Invoice number",g:"top",t:"text"},{k:"estPay",l:"Expected payment date",g:"top",t:"date"},{k:"location",l:"Location",g:"top",t:"text"},{k:"contact",l:"Point of contact",g:"top",t:"text"}];
 const PRI={urgent:0,high:1,normal:2,low:3};
+const SECTIONS=[["jobs","Jobs list (names, dates, status, notes)"],["amounts","Dollar amounts and totals"],["costs","Costs and gross profit"],["tasks","Everyone's tasks (their own tasks always show)"],["notes","Schedule and notes"],["pdf","PDF export"]];
+const GROUPNAMES={"A-74":"A-74 · Omaha / Fremont","A-60":"A-60 · Minneapolis","B-21":"B-21 · Des Moines",NONE:"Jobs with no group",LEADS:"Leads"};
+const visOf=j=>j.category==="lead"?"LEADS":(String(j.group||"").trim().toUpperCase()||"NONE");
+const AMT=["amount"],CST=["materials","labor","inspection","other"];
+const homeOf=k=>AMT.includes(k)?"amounts":CST.includes(k)?"costs":"jobs";
 const ROLES=[["pending","Pending"],["viewer","Viewer"],["editor","Editor"],["admin","Admin"],["removed","Removed"]];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=parseFloat(String(v??"").replace(/[$,\s]/g,""));return isFinite(n)?n:0};
@@ -344,10 +373,14 @@ const showOnly=id=>{for(const s of["loading","signin","pending","app"])$(s).hidd
 
 /* ---------- state ---------- */
 let autoCfg={enabled:false,uids:[],next:0};
+let perms={}, rawJobs={}, amts={}, csts={}, permKey="";
 let me=null, myRole="", jobs=[], users=[], people=[], tasks=[], view=[], filter="all", editId=null, taskId=null, tfilter="mine", peopleLoaded=false;
 let unsub=[];
 const canEdit=()=>myRole==="editor"||myRole==="admin";
 const isAdmin=()=>myRole==="admin";
+const can=k=>isAdmin()||!!(perms&&perms[k]);
+const myGroups=()=>Array.isArray(perms.groups)?perms.groups.filter(g=>typeof g==="string").slice(0,30):[];
+const seesGroup=g=>isAdmin()||myGroups().includes(g);
 try{const f=localStorage.getItem("ws-filter");if(FILTERS.some(x=>x[0]==f))filter=f}catch(e){}
 const stamp=()=>({updatedAt:Date.now(),updatedBy:me.displayName||me.email||"",updatedByUid:me.uid});
 
@@ -375,14 +408,14 @@ async function ensureUserDoc(u){
 }
 
 onAuthStateChanged(auth,async u=>{
-  unsub.forEach(f=>f());unsub=[];stopData();if(usersUnsub){usersUnsub();usersUnsub=null}jobs=[];users=[];me=u;myRole="";closePanels();
+  unsub.forEach(f=>f());unsub=[];stopData();permKey="";perms={};rawJobs={};amts={};csts={};if(usersUnsub){usersUnsub();usersUnsub=null}jobs=[];users=[];me=u;myRole="";closePanels();
   if(!u){showOnly("signin");return}
   showOnly("loading");
   try{await ensureUserDoc(u)}catch(e){showOnly("pending");$("pendingMsg").textContent="Couldn't load your account. Check your connection and reload.";return}
   unsub.push(onSnapshot(doc(db,"users",u.uid),s=>{
-    const r=s.exists()?s.data().role:"pending";
-    if(r===myRole)return;
-    const was=myRole;myRole=r;
+    const r=s.exists()?s.data().role:"pending",p=(s.exists()&&s.data().perms)||{};
+    const key=r+"|"+JSON.stringify(p);if(key===permKey)return;permKey=key;
+    const was=myRole;myRole=r;perms=p;
     if(r==="viewer"||r==="editor"||r==="admin"){startApp(was)}
     else{stopData();showOnly("pending");$("pendingMsg").textContent=r==="removed"?"Your access has been removed. Ask the admin if you think this is a mistake.":"Your account is waiting for an admin to approve it. This page will open by itself once you're approved."}
   },()=>{showOnly("pending");$("pendingMsg").textContent="Couldn't load your account. Reload the page to try again."}));
@@ -390,23 +423,43 @@ onAuthStateChanged(auth,async u=>{
 
 let dataUnsub=[],usersUnsub=null,usersLoaded=false,syncing=false;
 function stopData(){dataUnsub.forEach(f=>f());dataUnsub=[]}
+function rebuild(){
+  jobs=Object.values(rawJobs).map(j=>{const a=amts[j.id]||{},c=csts[j.id]||{};return{...j,amount:a.amount||0,materials:c.materials||0,labor:c.labor||0,inspection:c.inspection||0,other:c.other||0}});
+  render();if(!$("ov").hidden&&editId)renderJobTasks(editId);
+}
+function sub(coll,key,store){
+  // Admins read the whole collection; everyone else only the job groups they're allowed.
+  if(!can(key))return;
+  const ref=isAdmin()?collection(db,coll):(myGroups().length?query(collection(db,coll),where("vis","in",myGroups())):null);
+  if(!ref)return;
+  dataUnsub.push(onSnapshot(ref,s=>{const o={};s.docs.forEach(d=>o[d.id]={id:d.id,...d.data()});store(o);rebuild()},
+    e=>{$("sync").textContent="Couldn't load some data. Ask an admin to check your access, then reload."}));
+}
 function startApp(was){
   showOnly("app");
   $("me").textContent=me.displayName||pendingName||me.email;$("myRole").textContent=ROLES.find(r=>r[0]===myRole)[1];
-  $("addBtn").hidden=!canEdit();$("adminBtn").hidden=!isAdmin();$("addTask").hidden=!canEdit();$("jobTaskBtn").hidden=!canEdit();
-  showView(location.hash==="#tasks"?"tasks":"jobs");
+  document.body.classList.toggle("nojobs",!can("jobs"));document.body.classList.toggle("noamt",!can("amounts"));document.body.classList.toggle("nocost",!can("costs"));
+  document.body.classList.toggle("nonotes",!can("notes"));document.body.classList.toggle("nopdf",!can("pdf"));
+  const noJobs=!can("jobs")||(!isAdmin()&&!myGroups().length);
+  $("noJobs").hidden=!noJobs;document.querySelector("#jobsView main").hidden=noJobs;
+  document.querySelector('[data-f="lead"]').hidden=!seesGroup("LEADS");
+  $("adminBtn").hidden=!isAdmin();$("addTask").hidden=!(canEdit()&&can("tasks"));$("jobTaskBtn").hidden=!(canEdit()&&can("tasks"));
   $("notes").readOnly=!canEdit();$("saveNotes").hidden=!canEdit();
-  if(dataUnsub.length===0){
-    const t=setTimeout(()=>{$("sync").textContent="Can't reach the database yet. Check your connection."},10000);
-    dataUnsub.push(onSnapshot(collection(db,"jobs"),s=>{clearTimeout(t);jobs=s.docs.map(d=>({id:d.id,...d.data()}));$("sync").textContent="Live · updates for everyone";render()},
-      e=>{clearTimeout(t);$("sync").textContent="Lost connection to the jobs. Reload the page."}));
-    dataUnsub.push(onSnapshot(collection(db,"tasks"),s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));renderTasks();renderAuto();if(!$("ov").hidden&&editId)renderJobTasks(editId)},()=>{}));
-    dataUnsub.push(onSnapshot(doc(db,"settings","autoAssign"),s=>{autoCfg=s.exists()?s.data():{enabled:false,uids:[],next:0};renderAuto()},()=>{}));
-    dataUnsub.push(onSnapshot(collection(db,"people"),s=>{people=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));peopleLoaded=true;syncPeople();renderAuto()},()=>{}));
-    dataUnsub.push(onSnapshot(doc(db,"board","notes"),s=>{const v=s.exists()?s.data().text||"":"";const ta=$("notes");if(document.activeElement!==ta||ta.value===notesVer)ta.value=v;notesVer=v},()=>{}));
-  }
+  stopData();rawJobs={};amts={};csts={};jobs=[];tasks=[];
+  const t=setTimeout(()=>{$("sync").textContent="Can't reach the database yet. Check your connection."},10000);
+  dataUnsub.push(()=>clearTimeout(t));
+  if(noJobs){clearTimeout(t);$("sync").textContent="Live · updates for everyone"}
+  sub("jobs","jobs",o=>{clearTimeout(t);rawJobs=o;$("sync").textContent="Live · updates for everyone"});
+  if(can("jobs")){sub("amounts","amounts",o=>amts=o);sub("costs","costs",o=>csts=o)}
+  const tq=can("tasks")?collection(db,"tasks"):query(collection(db,"tasks"),where("assigneeUid","==",me.uid));
+  dataUnsub.push(onSnapshot(tq,s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));renderTasks();renderAuto();if(!$("ov").hidden&&editId)renderJobTasks(editId)},()=>{}));
+  dataUnsub.push(onSnapshot(doc(db,"settings","autoAssign"),s=>{autoCfg=s.exists()?s.data():{enabled:false,uids:[],next:0};renderAuto()},()=>{}));
+  dataUnsub.push(onSnapshot(collection(db,"people"),s=>{people=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));peopleLoaded=true;syncPeople();renderAuto()},()=>{}));
+  if(typeof subWorkflows==="function")subWorkflows();
+  if(can("notes"))dataUnsub.push(onSnapshot(doc(db,"board","notes"),s=>{const v=s.exists()?s.data().text||"":"";const ta=$("notes");if(document.activeElement!==ta||ta.value===notesVer)ta.value=v;notesVer=v},()=>{}));
   if(isAdmin()&&!usersUnsub)usersUnsub=onSnapshot(collection(db,"users"),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));usersLoaded=true;renderUsers();syncPeople()},()=>{});
   if(!isAdmin()&&usersUnsub){usersUnsub();usersUnsub=null}
+  showView(location.hash==="#tasks"||noJobs?"tasks":"jobs");
   render();renderTasks();
 }
 
@@ -427,7 +480,7 @@ function render(){
   list.sort((a,b)=>{const x=key(a),y=key(b);if(srt=="po")return x.localeCompare(y);if(!x&&y)return 1;if(x&&!y)return -1;return x<y?1:x>y?-1:0});
   view=list;
   $("rows").innerHTML=list.map(j=>{const[s,l]=status(j),e=exp(j),a=num(j.amount),gp=a-e;
-    return `<tr data-id="${esc(j.id)}"><td class="po" data-l="Job">${esc(j.name||j.po)||"—"}${j.name&&j.po?`<span class="sub">${esc(j.po)}</span>`:""}</td><td data-l="Status"><span class="st s-${s}">${l}</span></td><td data-l="Group">${esc(j.group)}</td><td data-l="Contact">${esc(j.contact)}</td><td data-l="Work">${esc(j.scope||j.type)}<span class="sub">${esc(j.location)}${j.branch?" · "+esc(j.branch):""}</span></td><td class="dt" data-l="Estimate">${fdate(sd(j,"estSent").d)}</td><td class="dt" data-l="Completed">${fdate(sd(j,"workDone").d)}</td><td class="dt" data-l="Invoiced">${fdate(sd(j,"invoiceSent").d)}${j.invoiceNo?`<span class="sub">#${esc(j.invoiceNo)}</span>`:""}</td><td class="dt" data-l="Paid">${fdate(sd(j,"invoicePaid").d)||(j.estPay?`<span class="sub">Est. ${fdate(j.estPay)}</span>`:"")}</td><td class="num" data-l="Amount">${a?money(a):""}</td><td class="num" data-l="Gross profit">${e&&a?money(gp)+`<span class="gp"> ${Math.round(gp/a*100)}%</span>`:""}</td></tr>`}).join("");
+    return `<tr data-id="${esc(j.id)}"><td class="po" data-l="Job">${esc(j.name||j.po)||"—"}${j.name&&j.po?`<span class="sub">${esc(j.po)}</span>`:""}</td><td data-l="Status"><span class="st s-${s}">${l}</span></td><td data-l="Group">${esc(j.group)}</td><td data-l="Contact">${esc(j.contact)}</td><td data-l="Work">${esc(j.scope||j.type)}<span class="sub">${esc(j.location)}${j.branch?" · "+esc(j.branch):""}</span></td><td class="dt" data-l="Estimate">${fdate(sd(j,"estSent").d)}</td><td class="dt" data-l="Completed">${fdate(sd(j,"workDone").d)}</td><td class="dt" data-l="Invoiced">${fdate(sd(j,"invoiceSent").d)}${j.invoiceNo?`<span class="sub">#${esc(j.invoiceNo)}</span>`:""}</td><td class="dt" data-l="Paid">${fdate(sd(j,"invoicePaid").d)||(j.estPay?`<span class="sub">Est. ${fdate(j.estPay)}</span>`:"")}</td><td class="num c-amt" data-l="Amount">${a?money(a):""}</td><td class="num c-cost" data-l="Gross profit">${e&&a?money(gp)+`<span class="gp"> ${Math.round(gp/a*100)}%</span>`:""}</td></tr>`}).join("");
   $("empty").hidden=list.length>0;$("empty").textContent=filter==="lead"?"No leads.":jobs.length?"No jobs match.":(canEdit()?"No jobs yet. Tap New job to add the first one.":"No jobs yet.");
   const uniq=f=>[...new Set(jobs.map(j=>j[f]).filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">`).join("");
   $("groups").innerHTML=uniq("group");$("contacts").innerHTML=uniq("contact");$("types").innerHTML=uniq("type");$("branches").innerHTML=uniq("branch");
@@ -446,15 +499,16 @@ function openJob(id){
   for(const k of["name","po","group","contact","type","branch","location","notes","scope","invoiceNo","estPay"])form[k].value=j[k]||"";form.category.value=j.category||"job";
   for(const k of["amount","materials","labor","inspection","other"])form[k].value=j[k]?num(j[k]).toFixed(2):"";
   $("stages").innerHTML=STAGES.map(([k,l])=>{const s=sd(j,k);return `<div class="stg"><input type="checkbox" id="c_${k}" ${s.x||s.d?"checked":""} aria-label="${l} done"><label for="c_${k}">${l}</label><input type="date" id="d_${k}" value="${esc(s.d||"")}" aria-label="${l} date"></div>`}).join("");
-  $("fs").disabled=!canEdit();$("saveBtn").hidden=!canEdit();$("delBtn").hidden=!id||!canEdit();$("delBtn").textContent="Delete";$("jobPdf").hidden=!id;
+  $("fs").disabled=!canEdit();$("saveBtn").hidden=!canEdit();$("delBtn").hidden=!id||!canEdit()||!can("amounts")||!can("costs");
+  const lockGroup=!!id&&!isAdmin()&&!(can("amounts")&&can("costs"));form.group.disabled=lockGroup;form.category.disabled=lockGroup;$("delBtn").textContent="Delete";$("jobPdf").hidden=!id;
   $("formMsg").textContent=canEdit()?"":"View only. Ask an admin for Editor access to make changes.";
-  $("jobTaskWrap").hidden=!id;if(id)renderJobTasks(id);
+  $("jobTaskWrap").hidden=!id;if(id){renderJobTasks(id);renderWfStart()}
   calc();$("ov").hidden=false;if(canEdit())form.name.focus();
 }
 $("stages").addEventListener("change",e=>{if(e.target.type=="date"&&e.target.value)$("c_"+e.target.id.slice(2)).checked=true});
-function closePanels(){$("ov").hidden=true;$("adm").hidden=true;$("tov").hidden=true;editId=null;taskId=null}
+function closePanels(){$("ov").hidden=true;$("adm").hidden=true;$("tov").hidden=true;$("wov").hidden=true;editId=null;taskId=null}
 $("closeBtn").addEventListener("click",closePanels);$("admClose").addEventListener("click",closePanels);
-for(const o of["ov","adm","tov"])$(o).addEventListener("click",e=>{if(e.target==$(o))closePanels()});
+for(const o of["ov","adm","tov","wov"])$(o).addEventListener("click",e=>{if(e.target==$(o))closePanels()});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closePanels()});
 $("addBtn").addEventListener("click",()=>openJob(null));
 
@@ -466,13 +520,24 @@ form.addEventListener("submit",async e=>{
   for(const k of["amount","materials","labor","inspection","other"])d[k]=num(form[k].value);
   d.stages={};for(const[k]of STAGES){const x=$("c_"+k).checked,dt=$("d_"+k).value;if(x||dt)d.stages[k]={x,d:dt}}
   d.waiting=!!old.waiting&&!d.stages.invoicePaid;Object.assign(d,stamp());
+  if(form.group.disabled){d.group=old.group||"";d.category=old.category||"job"}
+  d.vis=visOf(d);
+  if(!seesGroup(d.vis)){$("formMsg").textContent=`You can only save jobs in: ${myGroups().map(g=>GROUPNAMES[g]||g).join(", ")||"none"}.`;return}
+  const money={};for(const k of AMT.concat(CST)){money[k]=d[k];delete d[k]}
   $("saveBtn").disabled=true;$("formMsg").textContent="Saving…";
-  try{await setDoc(editId?doc(db,"jobs",editId):doc(collection(db,"jobs")),d);closePanels()}catch(err){$("formMsg").textContent=saveErr(err)}
+  try{
+    const isNew=!editId,ref=editId?doc(db,"jobs",editId):doc(collection(db,"jobs")),b=writeBatch(db);
+    b.set(ref,d);
+    if(can("amounts"))b.set(doc(db,"amounts",ref.id),{amount:money.amount,vis:d.vis,...stamp()});
+    if(can("costs"))b.set(doc(db,"costs",ref.id),{materials:money.materials,labor:money.labor,inspection:money.inspection,other:money.other,vis:d.vis,...stamp()});
+    await b.commit();closePanels();
+    if(isNew&&typeof autoStartWorkflows==="function")autoStartWorkflows(ref.id,d);
+  }catch(err){$("formMsg").textContent=saveErr(err)}
   $("saveBtn").disabled=false;
 });
 $("delBtn").addEventListener("click",async()=>{
   const b=$("delBtn");if(b.textContent=="Delete"){b.textContent="Tap again to delete";return}
-  try{await deleteDoc(doc(db,"jobs",editId));closePanels()}catch(err){$("formMsg").textContent=saveErr(err)}
+  try{const b=writeBatch(db);for(const c of["jobs","amounts","costs"])b.delete(doc(db,c,editId));await b.commit();closePanels()}catch(err){$("formMsg").textContent=saveErr(err)}
 });
 
 let notesVer="";
@@ -480,14 +545,32 @@ $("saveNotes").addEventListener("click",async()=>{$("notesMsg").textContent="Sav
   try{notesVer=$("notes").value;await setDoc(doc(db,"board","notes"),{text:notesVer,...stamp()});$("notesMsg").textContent="Saved "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}catch(err){$("notesMsg").textContent=saveErr(err)}});
 
 /* ---------- admin ---------- */
-$("adminBtn").addEventListener("click",()=>{renderUsers();$("adm").hidden=false});
+$("adminBtn").addEventListener("click",()=>{renderUsers();renderWfList();$("adm").hidden=false});
+function allGroups(){return[...new Set(["A-74","A-60","B-21",...jobs.map(visOf),"NONE","LEADS"])].sort((a,b)=>(a==="LEADS")-(b==="LEADS")||(a==="NONE")-(b==="NONE")||a.localeCompare(b))}
+const openPerm=new Set();
+function permBlock(u){
+  if(u.role!=="viewer"&&u.role!=="editor")return"";
+  const p=u.perms||{},g=new Set(p.groups||[]);const n=SECTIONS.filter(([k])=>p[k]).length+g.size;
+  return `<details class="perm" data-open="${esc(u.id)}" ${openPerm.has(u.id)?"open":""}><summary>Access${n?"":" · sees nothing yet"}</summary>
+    <p class="sync" style="margin:4px 0">What they can see${u.role==="editor"?" and change":""}:</p>
+    ${SECTIONS.map(([k,l])=>`<label><input type="checkbox" data-perm="${esc(u.id)}" data-k="${k}" ${p[k]?"checked":""}> ${l}</label>`).join("")}
+    <p class="sync" style="margin:8px 0 4px">Which jobs (needs "Jobs list" on):</p>
+    <div class="pg">${allGroups().map(x=>`<label><input type="checkbox" data-perm="${esc(u.id)}" data-g="${esc(x)}" ${g.has(x)?"checked":""}> ${esc(GROUPNAMES[x]||x)}</label>`).join("")}</div>
+  </details>`;
+}
 function renderUsers(){
   const order={pending:0,admin:1,editor:2,viewer:3,removed:4};
   const list=[...users].sort((a,b)=>(order[a.role]??5)-(order[b.role]??5)||String(a.name).localeCompare(String(b.name)));
   $("users").innerHTML=list.map(u=>`<div class="usr${u.role==="pending"?" pend":""}"><div><b>${esc(u.name||u.email)}</b>${u.id===me.uid?" (you)":""}<span class="sub">${esc(u.email)}${u.role==="pending"?" · waiting for approval":""}</span></div>
-    <select data-uid="${esc(u.id)}" aria-label="Role for ${esc(u.name||u.email)}" ${u.id===me.uid?"disabled":""}>${ROLES.map(([k,l])=>`<option value="${k}" ${k===u.role?"selected":""}>${l}</option>`).join("")}</select></div>`).join("")||'<p class="sync">No users yet.</p>';
+    <select data-uid="${esc(u.id)}" aria-label="Role for ${esc(u.name||u.email)}" ${u.id===me.uid?"disabled":""}>${ROLES.map(([k,l])=>`<option value="${k}" ${k===u.role?"selected":""}>${l}</option>`).join("")}</select>${permBlock(u)}</div>`).join("")||'<p class="sync">No users yet.</p>';
 }
+$("users").addEventListener("toggle",e=>{const d=e.target.closest&&e.target.closest("details");if(d){d.open?openPerm.add(d.dataset.open):openPerm.delete(d.dataset.open)}},true);
 $("users").addEventListener("change",async e=>{
+  const cb=e.target.closest("[data-perm]");
+  if(cb){const uid=cb.dataset.perm,box=document.querySelectorAll(`[data-perm="${CSS.escape(uid)}"]`),p={groups:[]};
+    box.forEach(x=>{if(x.dataset.k)p[x.dataset.k]=x.checked;else if(x.checked)p.groups.push(x.dataset.g)});
+    try{await updateDoc(doc(db,"users",uid),{perms:p})}catch(err){$("dataMsg").textContent="Couldn't save that access change.";renderUsers()}
+    return}
   const s=e.target.closest("select");if(!s)return;
   const u=users.find(x=>x.id===s.dataset.uid);
   try{const b=writeBatch(db);b.update(doc(db,"users",s.dataset.uid),{role:s.value});
@@ -496,7 +579,7 @@ $("users").addEventListener("change",async e=>{
 });
 function saveFile(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 $("backupBtn").addEventListener("click",()=>{
-  const out={exportedAt:new Date().toISOString(),jobs:Object.fromEntries(jobs.map(({id,...j})=>[id,j])),tasks:Object.fromEntries(tasks.map(({id,...t})=>[id,t])),notes:$("notes").value};
+  const out={exportedAt:new Date().toISOString(),jobs:Object.fromEntries(jobs.map(({id,vis,...j})=>[id,j])),tasks:Object.fromEntries(tasks.map(({id,...t})=>[id,t])),notes:$("notes").value};
   saveFile(`willscot-backup-${today()}.json`,new Blob([JSON.stringify(out,null,1)],{type:"application/json"}));
 });
 $("importFile").addEventListener("change",async e=>{
@@ -505,8 +588,12 @@ $("importFile").addEventListener("change",async e=>{
     const data=JSON.parse(await f.text());const ent=Object.entries(data.jobs||{});
     const tent=Object.entries(data.tasks||{});
     if(!ent.length&&!tent.length&&!data.notes){$("dataMsg").textContent="That file has no jobs in it.";return}
-    for(let i=0;i<ent.length;i+=400){const b=writeBatch(db);
-      for(const[id,j]of ent.slice(i,i+400)){if(!/^[\w-]{1,100}$/.test(id))continue;const c={...j};delete c.updatedAt;delete c.updatedBy;delete c.updatedByUid;b.set(doc(db,"jobs",id),{...c,...stamp()})}
+    for(let i=0;i<ent.length;i+=150){const b=writeBatch(db);
+      for(const[id,j]of ent.slice(i,i+150)){if(!/^[\w-]{1,100}$/.test(id))continue;const c={...j};for(const k of["updatedAt","updatedBy","updatedByUid","id","fromTask"])delete c[k];
+        const vis=visOf(c),money={};for(const k of AMT.concat(CST)){money[k]=num(c[k]);delete c[k]}
+        b.set(doc(db,"jobs",id),{...c,vis,...stamp()});
+        b.set(doc(db,"amounts",id),{amount:money.amount,vis,...stamp()});
+        b.set(doc(db,"costs",id),{materials:money.materials,labor:money.labor,inspection:money.inspection,other:money.other,vis,...stamp()})}
       await b.commit()}
     const jobName=id=>{const j=data.jobs?.[id]||jobs.find(x=>x.id===id);return j?(j.name||"PO "+(j.po||"")):""};
     for(let i=0;i<tent.length;i+=400){const b=writeBatch(db);
@@ -525,7 +612,7 @@ const ACTIVE=["viewer","editor","admin"];
 function showView(v){
   $("jobsView").hidden=v!=="jobs";$("tasksView").hidden=v!=="tasks";
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));
-  $("pdfBtn").hidden=v!=="jobs";$("addBtn").hidden=v!=="jobs"||!canEdit();
+  $("pdfBtn").hidden=v!=="jobs";$("addBtn").hidden=v!=="jobs"||!canEdit()||!can("jobs")||(!isAdmin()&&!myGroups().length);
   const h=v==="tasks"?"#tasks":"";if(location.hash!==h)history.replaceState(null,"",h||location.pathname);
 }
 document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)showView(t.dataset.v)});
@@ -550,7 +637,8 @@ const jobLabel=j=>j?(j.name||"PO "+(j.po||"")):"";
 const isLate=t=>t.status!=="done"&&t.due&&t.due<today();
 function taskRow(t,showWho=true){
   const due=t.due?`${isLate(t)?"Overdue · ":"Due "}${fdate(t.due)}`:"";
-  const sub=[showWho?(!t.assigneeUid?"Unassigned":t.assigneeUid===me.uid?"You":t.assigneeName):"",t.jobName?"Job: "+t.jobName:"",t.createdByUid!==me.uid&&t.createdByName?"From "+t.createdByName:""].filter(Boolean).join(" · ");
+  const wfl=t.wf?`Step ${(t.step|0)+1} of ${t.steps||"?"} · ${t.wfName||"workflow"}`:"";
+  const sub=[wfl,showWho?(!t.assigneeUid?"Unassigned":t.assigneeUid===me.uid?"You":t.assigneeName):"",t.jobName?"Job: "+t.jobName:"",t.createdByUid!==me.uid&&t.createdByName?"From "+t.createdByName:""].filter(Boolean).join(" · ");
   const mayTick=canEdit()||t.assigneeUid===me.uid;
   const pr=t.priority&&t.priority!=="normal"&&t.status!=="done"?`<span class="pri ${esc(t.priority)}">${esc(t.priority[0].toUpperCase()+t.priority.slice(1))}</span>`:"";
   const ask=t.kind==="field"?(t.status==="done"?`Answered: ${t.answer||"-"}`:t.assigneeUid===me.uid?"Tap to fill in":"Waiting for answer"):"";
@@ -574,7 +662,7 @@ function renderJobTasks(jid){
 }
 async function tick(id,done){
   const t=tasks.find(x=>x.id===id);if(!t)return;
-  try{await updateDoc(doc(db,"tasks",id),{status:done?"done":"open",doneAt:done?Date.now():null,...stamp()})}catch(e){alertMsg("Couldn't update that task.")}
+  try{if(done)await completeTask(t);else await updateDoc(doc(db,"tasks",id),{status:"open",doneAt:null,...stamp()})}catch(e){alertMsg("Couldn't update that task.")}
 }
 const alertMsg=m=>{$("sync").textContent=m};
 for(const box of["taskList","jobTasks"])$(box).addEventListener("click",e=>{
@@ -612,13 +700,13 @@ function openTask(id,jobId){
   setKind(t.kind||"note");
   // the answer box, for the person a detail request is assigned to
   const f=FIELDS.find(x=>x.k===t.field),j=jobs.find(x=>x.id===t.jobId);
-  const answering=id&&t.kind==="field"&&t.status!=="done"&&t.assigneeUid===me.uid&&f&&j;
+  const answering=id&&t.kind==="field"&&t.status!=="done"&&t.assigneeUid===me.uid&&f&&t.jobId;
   $("ansBox").hidden=!answering;$("ansMsg").textContent="";
   if(answering){
-    $("ansLabel").textContent=f.l;$("ansFor").textContent=`${f.l} for ${jobLabel(j)}`;
-    $("ansCur").textContent=[t.details?`Note: ${t.details}`:"",`Right now: ${fieldVal(j,f)||"blank"}`].filter(Boolean).join(" · ");
+    $("ansLabel").textContent=f.l;$("ansFor").textContent=`${f.l} for ${t.jobName||jobLabel(j)}`;
+    $("ansCur").textContent=[t.details?`Note: ${t.details}`:"",j?`Right now: ${fieldVal(j,f)||"blank"}`:""].filter(Boolean).join(" · ");
     const inp=$("ansIn");inp.type=f.t==="date"?"date":"text";inp.inputMode=f.t==="money"?"decimal":"";inp.placeholder=f.t==="money"?"0.00":"";
-    inp.value=f.g==="stage"?(sd(j,f.k).d||""):f.t==="date"?(j[f.k]||""):f.t==="money"?(num(j[f.k])?num(j[f.k]).toFixed(2):""):(j[f.k]||"");
+    inp.value=!j?"":f.g==="stage"?(sd(j,f.k).d||""):f.t==="date"?(j[f.k]||""):f.t==="money"?(num(j[f.k])?num(j[f.k]).toFixed(2):""):(j[f.k]||"");
   }
   const fieldOpen=t.kind==="field"&&t.status!=="done";
   $("tDone").hidden=!id||!(canEdit()||t.assigneeUid===me.uid)||(fieldOpen&&!canEdit());$("tDone").textContent=t.status==="done"?"Reopen":fieldOpen?"Close without answer":"Mark done";
@@ -628,19 +716,17 @@ function openTask(id,jobId){
 }
 $("ansSave").addEventListener("click",async()=>{
   const t=tasks.find(x=>x.id===taskId);if(!t)return;const f=FIELDS.find(x=>x.k===t.field),j=jobs.find(x=>x.id===t.jobId);
-  if(!f||!j){$("ansMsg").textContent="That job no longer exists.";return}
+  if(!f||!t.jobId){$("ansMsg").textContent="That job no longer exists.";return}
   const raw=$("ansIn").value.trim();if(!raw){$("ansMsg").textContent="Enter a value first.";return}
   if(f.t==="money"&&!isFinite(parseFloat(raw.replace(/[$,\s]/g,"")))){$("ansMsg").textContent="Enter a dollar amount.";return}
   const upd={fromTask:t.id,...stamp()};let shown;
-  if(f.g==="stage"){if(j.stages)upd["stages."+f.k]={x:true,d:raw};else upd.stages={[f.k]:{x:true,d:raw}};shown=fdate(raw)}
+  if(f.g==="stage"){upd["stages."+f.k]={x:true,d:raw};shown=fdate(raw)}
   else if(f.t==="money"){upd[f.k]=num(raw);shown=money(num(raw))}
   else if(f.t==="date"){upd[f.k]=raw;shown=fdate(raw)}
   else{upd[f.k]=raw.slice(0,500);shown=raw.slice(0,500)}
   $("ansSave").disabled=true;$("ansMsg").textContent="Saving…";
-  try{const b=writeBatch(db);
-    b.update(doc(db,"jobs",j.id),upd);
-    b.update(doc(db,"tasks",t.id),{status:"done",doneAt:Date.now(),answer:shown,...stamp()});
-    await b.commit();closePanels();$("sync").textContent=`Saved ${f.l} to ${jobLabel(j)}.`;
+  try{await completeTask(t,{answer:shown},b=>b.update(doc(db,homeOf(f.k),t.jobId),upd));
+    closePanels();$("sync").textContent=`Saved ${f.l} to ${t.jobName||jobLabel(j)}.`;
   }catch(e){$("ansMsg").textContent=saveErr(e)}
   $("ansSave").disabled=false;
 });
@@ -663,19 +749,20 @@ $("tform").addEventListener("submit",async e=>{
     const ref=old?doc(db,"tasks",old.id):doc(collection(db,"tasks"));
     if(old)await updateDoc(ref,d);else await setDoc(ref,d);
     if(pick){try{await updateDoc(doc(db,"settings","autoAssign"),{next:pick.next})}catch(err){}}
-    if(assignUid&&assignUid!==me.uid&&(!old||old.assigneeUid!==assignUid)){try{await sendTaskEmail({...old,...d})}catch(err){}}
+    if(assignUid&&assignUid!==me.uid&&(!old||old.assigneeUid!==assignUid)){try{await sendTaskEmail({...old,...d,id:ref.id})}catch(err){}}
     closePanels();
   }catch(err){$("tMsg").textContent=saveErr(err)}
   $("tSave").disabled=false;
 });
 async function sendTaskEmail(t){
+  const tid=t.id||"";
   const link=location.origin+location.pathname+"#tasks";
   const from=t.createdByName||me.displayName||me.email,isF=t.kind==="field",pri=t.priority&&t.priority!=="normal"?t.priority[0].toUpperCase()+t.priority.slice(1):"";
-  const intro=isF?`${from} needs you to fill in the ${t.fieldLabel} for ${t.jobName}. Open the task, enter it, and it saves straight to the job.`:`${from} assigned you a task in ${siteTitle}.`;
+  const intro=t.wf?`You're up for step ${(t.step|0)+1} of ${t.steps} in "${t.wfName}"${t.jobName?" for "+t.jobName:""}.${isF?" Open the task, enter the "+t.fieldLabel+", and it saves straight to the job.":""}`:isF?`${from} needs you to fill in the ${t.fieldLabel} for ${t.jobName}. Open the task, enter it, and it saves straight to the job.`:`${from} assigned you a task in ${siteTitle}.`;
   const lines=[intro,"",`Task: ${t.title}`,pri?`Priority: ${pri}`:"",t.due?`Due: ${fdate(t.due)}`:"",t.jobName?`Job: ${t.jobName}`:"",t.details?`\n${t.details}`:"","",`Open it: ${link}`].filter(x=>x!=="");
   const row=(k,v)=>v?`<tr><td style="padding:4px 12px 4px 0;color:#6b6560">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`:"";
   const html=`<div style="font-family:Arial,sans-serif;font-size:15px;color:#141210;max-width:560px"><div style="border-top:5px solid #ff4a1c;padding-top:14px"><p>${esc(intro)}</p><table>${row("Task",t.title)}${row("Priority",pri)}${row("Due",t.due?fdate(t.due):"")}${row("Job",t.jobName)}</table>${t.details?`<p style="white-space:pre-wrap">${esc(t.details)}</p>`:""}<p><a href="${esc(link)}" style="display:inline-block;background:#ff4a1c;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:bold">Open task</a></p></div></div>`;
-  await addDoc(collection(db,"mail"),{toUids:[t.assigneeUid],message:{subject:`${isF?"Info needed":pri==="Urgent"?"Urgent task":"New task"}: ${t.title}`.slice(0,150),text:lines.join("\n"),html},createdByUid:me.uid,createdAt:Date.now()});
+  await addDoc(collection(db,"mail"),{toUids:[t.assigneeUid],message:{subject:`${isF?"Info needed":pri==="Urgent"?"Urgent task":"New task"}: ${t.title}`.slice(0,150),text:lines.join("\n"),html},taskId:tid,createdByUid:me.uid,createdAt:Date.now()});
 }
 
 /* ---------- auto-assign ---------- */
@@ -713,6 +800,129 @@ $("autoRun").addEventListener("click",async()=>{
   }catch(e){$("autoMsg").textContent=saveErr(e)}
   b.disabled=false;renderAuto();
 });
+
+/* ---------- workflows: chained tasks ---------- */
+// A workflow is an ordered list of steps. Finishing step N creates step N+1 for the same job,
+// handed round-robin to that step's people, until the last step is done or the job is closed.
+let workflows=[],wfEdit=null;
+function subWorkflows(){dataUnsub.push(onSnapshot(collection(db,"workflows"),s=>{workflows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));renderWfList();renderWfStart()},()=>{}))}
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function wfTask(wf,jobId,jobName,step,prevId){
+  const st=wf.steps[step],pool=(st.uids||[]).filter(u=>people.some(p=>p.id===u));
+  const n=(wf.next&&wf.next[step])||0,uid=pool.length?pool[n%pool.length]:"",p=people.find(x=>x.id===uid);
+  const f=st.kind==="field"?FIELDS.find(x=>x.k===st.field):null;
+  const id=`wf_${jobId}_${wf.id}_${step}`;
+  const data={kind:f?"field":"note",title:(f?`${f.l} for ${jobName}`:`${st.title}`).slice(0,200),stepTitle:st.title,details:st.details||"",
+    due:st.dueDays>0?addDays(+st.dueDays):"",priority:PRI[st.priority]!==undefined?st.priority:"normal",
+    assigneeUid:uid,assigneeName:p?p.name:"",jobId,jobName,field:f?f.k:"",fieldLabel:f?f.l:"",
+    status:"open",doneAt:null,answer:"",createdAt:Date.now(),createdByUid:me.uid,createdByName:me.displayName||me.email,
+    wf:wf.id,wfName:wf.name,step,steps:wf.steps.length,prevTask:prevId||"",...stamp()};
+  return{id,data,pool,n};
+}
+async function afterWfCreate(wf,step,nt){
+  if(nt.pool.length){try{await updateDoc(doc(db,"workflows",wf.id),{[`next.${step}`]:nt.n+1})}catch(e){}}
+  if(nt.data.assigneeUid&&nt.data.assigneeUid!==me.uid){try{await sendTaskEmail({...nt.data,id:nt.id})}catch(e){}}
+}
+// Adds "create the next step" to a batch that is completing task t. Returns a function to run after commit.
+function chainNext(batch,t){
+  if(!t.wf)return null;const wf=workflows.find(w=>w.id===t.wf);if(!wf)return null;
+  const step=(t.step|0)+1;if(step>=wf.steps.length)return null;
+  const j=jobs.find(x=>x.id===t.jobId);if(j&&status(j)[0]==="closed")return null;
+  if(tasks.some(x=>x.id===`wf_${t.jobId}_${wf.id}_${step}`))return null;
+  const nt=wfTask(wf,t.jobId,t.jobName,step,t.id);batch.set(doc(db,"tasks",nt.id),nt.data);
+  return()=>afterWfCreate(wf,step,nt);
+}
+async function completeTask(t,extra,batchExtra){
+  const b=writeBatch(db);if(batchExtra)batchExtra(b);
+  b.update(doc(db,"tasks",t.id),{status:"done",doneAt:Date.now(),...(extra||{}),...stamp()});
+  const after=chainNext(b,t);
+  try{await b.commit();if(after)await after()}
+  catch(e){
+    if(!after)throw e;                       // nothing chained: real error
+    const b2=writeBatch(db);if(batchExtra)batchExtra(b2);  // retry without the next step (it may already exist)
+    b2.update(doc(db,"tasks",t.id),{status:"done",doneAt:Date.now(),...(extra||{}),...stamp()});await b2.commit();
+  }
+}
+async function startWorkflow(wf,jobId,jobName){
+  if(!wf.steps||!wf.steps.length)return false;
+  const nt=wfTask(wf,jobId,jobName,0,"");
+  if(tasks.some(x=>x.id===nt.id))return false;
+  await setDoc(doc(db,"tasks",nt.id),nt.data);await afterWfCreate(wf,0,nt);return true;
+}
+async function autoStartWorkflows(jobId,d){
+  if(!(canEdit()&&can("tasks")))return;
+  for(const wf of workflows.filter(w=>w.autoStart&&(!w.groups||!w.groups.length||w.groups.includes(d.vis)))){try{await startWorkflow(wf,jobId,d.name||("PO "+(d.po||"")))}catch(e){}}
+}
+function renderWfStart(){
+  const ok=canEdit()&&can("tasks")&&workflows.length;$("wfStart").hidden=!ok;if(!ok)return;
+  $("wfPick").innerHTML=workflows.map(w=>`<option value="${esc(w.id)}">${esc(w.name)} (${(w.steps||[]).length} steps)</option>`).join("");
+}
+$("wfGo").addEventListener("click",async()=>{
+  const wf=workflows.find(w=>w.id===$("wfPick").value),j=jobs.find(x=>x.id===editId);if(!wf||!j)return;
+  $("wfGo").disabled=true;
+  try{$("formMsg").textContent=(await startWorkflow(wf,j.id,jobLabel(j)))?`Started "${wf.name}".`:"That workflow is already running on this job."}catch(e){$("formMsg").textContent=saveErr(e)}
+  $("wfGo").disabled=false;
+});
+
+/* workflow editor (admins) */
+function renderWfList(){
+  if(!isAdmin())return;
+  $("wfList").innerHTML=workflows.map(w=>`<div class="usr"><div><b>${esc(w.name)}</b><span class="sub">${(w.steps||[]).length} steps${w.autoStart?" · starts on new jobs":""}</span></div><button class="btn" data-wf="${esc(w.id)}">Edit</button></div>`).join("")||'<p class="sync">No workflows yet.</p>';
+}
+$("wfList").addEventListener("click",e=>{const b=e.target.closest("[data-wf]");if(b)openWf(b.dataset.wf)});
+$("wfNew").addEventListener("click",()=>openWf(null));
+function openWf(id){
+  const w=workflows.find(x=>x.id===id);
+  wfEdit=w?JSON.parse(JSON.stringify(w)):{id:null,name:"",autoStart:false,groups:[],steps:[{title:"",kind:"note",field:"inspDone",priority:"normal",dueDays:0,uids:[],details:""}]};
+  $("wfName").value=wfEdit.name;$("wfAuto").checked=!!wfEdit.autoStart;$("wfDel").hidden=!id;$("wfDel").textContent="Delete workflow";$("wfMsg").textContent="";
+  $("wfGroups").innerHTML=allGroups().map(g=>`<label><input type="checkbox" data-wg="${esc(g)}" ${(wfEdit.groups||[]).includes(g)?"checked":""}> ${esc(GROUPNAMES[g]||g)}</label>`).join("");
+  renderSteps();$("adm").hidden=true;$("wov").hidden=false;$("wfName").focus();
+}
+function readSteps(){
+  document.querySelectorAll("#wfSteps [data-s]").forEach(box=>{const i=+box.dataset.s,st=wfEdit.steps[i];
+    st.title=box.querySelector(".s-title").value.trim();st.kind=box.querySelector(".s-kind").value;st.field=box.querySelector(".s-field").value;
+    st.priority=box.querySelector(".s-pri").value;st.dueDays=Math.max(0,parseInt(box.querySelector(".s-due").value)||0);st.details=box.querySelector(".s-det").value.trim();
+    st.uids=[...box.querySelectorAll("[data-su]:checked")].map(c=>c.dataset.su)});
+}
+function renderSteps(){
+  $("wfSteps").innerHTML=wfEdit.steps.map((st,i)=>`<div class="perm" data-s="${i}" style="display:grid;gap:8px">
+    <div class="row" style="margin:0;justify-content:space-between"><b>Step ${i+1}</b><span class="row" style="margin:0">
+      <button type="button" class="btn" data-mv="${i}" data-d="-1" ${i?"":"disabled"} aria-label="Move up">↑</button>
+      <button type="button" class="btn" data-mv="${i}" data-d="1" ${i<wfEdit.steps.length-1?"":"disabled"} aria-label="Move down">↓</button>
+      <button type="button" class="btn" data-rm="${i}">Remove</button></span></div>
+    <div class="f"><label>What to do</label><input class="s-title" maxlength="200" value="${esc(st.title)}" placeholder="e.g. Schedule the inspection"></div>
+    <div class="grid">
+      <div class="f"><label>Kind</label><select class="s-kind"><option value="note" ${st.kind!=="field"?"selected":""}>Message</option><option value="field" ${st.kind==="field"?"selected":""}>Ask for a job detail</option></select></div>
+      <div class="f"><label>Job detail to fill in</label><select class="s-field" ${st.kind==="field"?"":"disabled"}>${FIELDS.map(f=>`<option value="${f.k}" ${f.k===st.field?"selected":""}>${esc(f.l)}</option>`).join("")}</select></div>
+      <div class="f"><label>Priority</label><select class="s-pri">${["low","normal","high","urgent"].map(p=>`<option value="${p}" ${p===(st.priority||"normal")?"selected":""}>${p[0].toUpperCase()+p.slice(1)}</option>`).join("")}</select></div>
+      <div class="f"><label>Due (days after it starts)</label><input class="s-due" type="number" min="0" inputmode="numeric" value="${st.dueDays||""}" placeholder="none"></div>
+    </div>
+    <div class="f"><label>Note for them (optional)</label><input class="s-det" maxlength="1000" value="${esc(st.details||"")}"></div>
+    <div><span class="sync">Who handles this step (takes turns if more than one; none = goes to Unassigned)</span>
+      <div class="pg">${people.map(p=>`<label><input type="checkbox" data-su="${esc(p.id)}" ${(st.uids||[]).includes(p.id)?"checked":""}> ${esc(p.name)}</label>`).join("")||'<span class="sync">Approve people first.</span>'}</div></div>
+  </div>`).join("");
+}
+$("wfSteps").addEventListener("change",e=>{if(e.target.classList.contains("s-kind")){e.target.closest("[data-s]").querySelector(".s-field").disabled=e.target.value!=="field"}});
+$("wfSteps").addEventListener("click",e=>{
+  const mv=e.target.closest("[data-mv]"),rm=e.target.closest("[data-rm]");if(!mv&&!rm)return;readSteps();
+  if(mv){const i=+mv.dataset.mv,k=i+(+mv.dataset.d);[wfEdit.steps[i],wfEdit.steps[k]]=[wfEdit.steps[k],wfEdit.steps[i]]}
+  if(rm){wfEdit.steps.splice(+rm.dataset.rm,1);if(!wfEdit.steps.length)wfEdit.steps.push({title:"",kind:"note",field:"inspDone",priority:"normal",dueDays:0,uids:[],details:""})}
+  renderSteps();
+});
+$("wfAdd").addEventListener("click",()=>{readSteps();wfEdit.steps.push({title:"",kind:"note",field:"inspDone",priority:"normal",dueDays:0,uids:[],details:""});renderSteps()});
+$("wfSave").addEventListener("click",async()=>{
+  readSteps();const name=$("wfName").value.trim();
+  if(!name){$("wfMsg").textContent="Give the workflow a name.";return}
+  for(const[i,st]of wfEdit.steps.entries()){if(st.kind==="field"&&!st.title)st.title=(FIELDS.find(f=>f.k===st.field)||{}).l||"Job detail";if(!st.title){$("wfMsg").textContent=`Step ${i+1} needs a description.`;return}}
+  const data={name,autoStart:$("wfAuto").checked,groups:[...document.querySelectorAll("[data-wg]:checked")].map(c=>c.dataset.wg),
+    steps:wfEdit.steps.map(s=>({title:s.title.slice(0,200),kind:s.kind==="field"?"field":"note",field:s.kind==="field"?s.field:"",priority:s.priority,dueDays:s.dueDays||0,uids:s.uids,details:s.details||""})),
+    next:wfEdit.next||{},...stamp()};
+  try{await setDoc(wfEdit.id?doc(db,"workflows",wfEdit.id):doc(collection(db,"workflows")),data);$("wov").hidden=true;$("adm").hidden=false}
+  catch(e){$("wfMsg").textContent=saveErr(e)}
+});
+$("wfDel").addEventListener("click",async()=>{const b=$("wfDel");if(b.textContent==="Delete workflow"){b.textContent="Tap again to delete";return}
+  try{await deleteDoc(doc(db,"workflows",wfEdit.id));$("wov").hidden=true;$("adm").hidden=false}catch(e){$("wfMsg").textContent=saveErr(e)}});
+$("wfClose").addEventListener("click",()=>{$("wov").hidden=true;$("adm").hidden=false});
 
 /* ---------- PDF ---------- */
 const loadJs=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t)});
