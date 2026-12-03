@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WillScot jobs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#141210,#f3eee9);--mute:light-dark(#6b6560,#a59c94);--line:light-dark(#e4dfda,#2e2622);--card:light-dark(#faf8f6,#1c1512);--acc:#ff4a1c;--paid:light-dark(#1f6b3a,#5fc285);--paidbg:light-dark(#e3f2e8,#15301f);--wait:light-dark(#8a6a00,#f0cf55);--waitbg:light-dark(#fdf3c4,#352c0c);--bill:light-dark(#b23a12,#ff8a63);--billbg:light-dark(#ffe6dc,#3a1a10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}[hidden]{display:none!important}
+.sync{font-size:13px;color:var(--mute)}.warn{color:var(--bill);font-size:14px}
+.f label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* sign-in */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.gbox{width:min(420px,100%);border-top:6px solid var(--acc);padding-top:22px}
+.gbox h1{font-size:44px;margin-bottom:6px}.gbox p{color:var(--mute);margin:0 0 20px}
+.gbox form{display:grid;gap:12px}.gbox .btn{width:100%}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:16px 0}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.link{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:8px 0;min-height:44px}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(34px,6vw,52px)}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.role{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:3px solid var(--ink)}
+.tot div{padding:12px 14px 4px 0}.tot b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(24px,4vw,36px);white-space:nowrap}
+.tot span{font-size:13px;color:var(--mute)}.tot .o b{color:var(--acc)}
+@media(max-width:700px){.tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* list */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar input,.bar select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.bar input{flex:1 1 220px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+#rows tr{cursor:pointer}#rows tr:hover td{background:var(--card)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.po{font-weight:600;overflow-wrap:anywhere}.sub{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.st{display:inline-block;padding:2px 9px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.s-paid,.s-closed{background:var(--paidbg);color:var(--paid)}.s-inv{background:var(--waitbg);color:var(--wait)}.s-bill{background:var(--billbg);color:var(--bill)}.s-open{background:var(--card);color:var(--mute);border:1px solid var(--line)}.s-lead{background:transparent;color:var(--ink);border:1px dashed var(--mute)}
+@media(min-width:761px){table.stack{min-width:1180px}#rows td.po{min-width:200px}#rows td[data-l=Contact]{min-width:130px}#rows td[data-l=Work]{min-width:190px}}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}.gp{font-size:13px;color:var(--mute)}
+@media(max-width:760px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+.notes textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card);line-height:1.5}
+.notes h2{font-size:28px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+
+/* tabs + tasks */
+.tabs{display:flex;gap:4px;margin-top:18px;border-bottom:1px solid var(--line)}
+.tab{min-height:44px;padding:0 16px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;line-height:20px;text-align:center;margin-left:4px}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.task input[type=checkbox]{width:24px;height:24px;margin:2px auto 0;accent-color:var(--acc);cursor:pointer}
+.task b{display:block}.task.done b{text-decoration:line-through;color:var(--mute)}
+.due{font-size:13px;white-space:nowrap;color:var(--mute);text-align:right}.due.late{color:var(--bill);font-weight:600}
+.jt{font-size:15px}.jt .task{padding:8px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--bg);cursor:pointer;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pri{display:inline-block;font-size:12px;font-weight:600;padding:0 7px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.pri.urgent{background:var(--acc);color:#fff}.pri.high{background:var(--billbg);color:var(--bill)}.pri.low{background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.ans{background:var(--waitbg);border-radius:12px;padding:4px 16px 16px;margin-bottom:16px}.ans .sec{border:0;margin-top:8px}
+.ans input{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:18px}
+
+/* side panels */
+.ov{position:fixed;inset:0;background:rgb(0 0 0/.45);display:flex;justify-content:flex-end;z-index:20}
+.pan{width:min(640px,100%);height:100%;overflow-y:auto;background:var(--bg);padding:20px max(4vw,16px) 100px;border-left:3px solid var(--acc)}
+.pan h2{font-size:32px}.ph{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}
+.sec{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.stg{display:grid;grid-template-columns:44px minmax(0,1fr) 170px;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.stg input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc);margin:0 auto}
+.stg input[type=date]{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);width:100%}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;padding:12px;border-radius:10px;background:var(--card)}
+.res b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:26px;white-space:nowrap}.res span{font-size:13px;color:var(--mute)}
+.act{position:sticky;bottom:-100px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 0;background:var(--bg);margin-top:16px}
+.usr{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.usr select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg)}
+.usr .sub{grid-column:1}.pend{background:var(--waitbg);margin:0 -10px;padding-inline:10px;border-radius:8px}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.stg{grid-template-columns:40px minmax(0,1fr)}.stg input[type=date]{grid-column:2}}
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div class="gate" id="loading"><p class="sync">Loading…</p></div>
+
+<!-- Sign in -->
+<div class="gate" id="signin" hidden>
+ <div class="gbox">
+  <h1 class="ttl">WillScot jobs</h1>
+  <p id="authLead">Sign in to see and update jobs.</p>
+  <button class="btn" id="googleBtn">Continue with Google</button>
+  <div class="or">or use email</div>
+  <form id="authForm">
+   <div class="f" id="nameWrap" hidden><label for="a_name">Your name</label><input id="a_name" autocomplete="name"></div>
+   <div class="f"><label for="a_email">Email</label><input id="a_email" type="email" autocomplete="email" required></div>
+   <div class="f"><label for="a_pw">Password</label><input id="a_pw" type="password" autocomplete="current-password" minlength="8" required></div>
+   <button class="btn pri" type="submit" id="authSubmit">Sign in</button>
+  </form>
+  <div class="row" style="justify-content:space-between">
+   <button class="link" id="modeBtn">Create an account</button>
+   <button class="link" id="resetBtn">Forgot password?</button>
+  </div>
+  <p class="warn" id="authMsg" role="status"></p>
+ </div>
+</div>
+
+<!-- Waiting for approval -->
+<div class="gate" id="pending" hidden>
+ <div class="gbox">
+  <h1>Almost there</h1>
+  <p id="pendingMsg">Your account is waiting for an admin to approve it. This page will open by itself once you're approved.</p>
+  <button class="btn" id="pendingOut">Sign out</button>
+ </div>
+</div>
+
+<!-- App -->
+<div id="app" hidden>
+<header class="band" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="top">
+   <div><h1 class="ttl">WillScot jobs</h1><span class="sync" id="sync">Connecting…</span></div>
+   <div class="who">
+    <span id="me"></span><span class="role" id="myRole"></span>
+    <button class="btn" id="adminBtn" hidden>Users</button>
+    <button class="btn" id="pdfBtn">Export PDF</button>
+    <button class="btn pri" id="addBtn" hidden>New job</button>
+    <button class="btn" id="outBtn">Sign out</button>
+   </div>
+  </div>
+  <nav class="tabs" role="tablist"><button class="tab" role="tab" data-v="jobs" aria-selected="true">Jobs</button><button class="tab" role="tab" data-v="tasks" aria-selected="false">Tasks<span class="badge" id="myCount" hidden></span></button></nav>
+ </div>
+</header>
+<div id="jobsView">
+<main class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="tot">
+   <div><b id="tAll">—</b><span>Total on POs</span></div>
+   <div><b id="tPaid">—</b><span>Paid</span></div>
+   <div class="o"><b id="tOut">—</b><span>Invoiced, not paid</span></div>
+   <div><b id="tBill">—</b><span>Not invoiced yet</span></div>
+  </div>
+  <div class="bar">
+   <div class="chips" id="chips"></div>
+   <input id="q" type="search" placeholder="Search job, PO, contact, location…" aria-label="Search">
+   <select id="sort" aria-label="Sort"><option value="est">Newest estimate first</option><option value="work">Newest work first</option><option value="amt">Largest amount first</option><option value="po">Job name</option></select>
+  </div>
+  <div class="scroll">
+   <table class="stack"><thead><tr><th>Job</th><th>Status</th><th>Group</th><th>Contact</th><th>Work / location</th><th>Estimate</th><th>Completed</th><th>Invoiced</th><th>Paid</th><th class="num">Amount</th><th class="num">Gross profit</th></tr></thead>
+   <tbody id="rows"></tbody></table>
+  </div>
+  <div class="empty" id="empty" hidden></div>
+ </div>
+</main>
+<section class="band notes" style="border-top:1px solid var(--line)">
+ <div class="wrap" style="max-width:820px;margin-left:max(0px,calc((100% - 1240px)/2))">
+  <h2>Schedule and notes</h2>
+  <textarea id="notes" aria-label="Shared notes" placeholder="Crew schedule, reminders, anything the team should see."></textarea>
+  <div class="row"><button class="btn" id="saveNotes">Save notes</button><span class="sync" id="notesMsg"></span></div>
+ </div>
+</section>
+</div>
+<div id="tasksView" hidden>
+<main class="band">
+ <div class="wrap" style="max-width:900px;margin-left:max(0px,calc((100% - 1240px)/2))">
+  <div class="bar">
+   <div class="chips" id="tchips"></div>
+   <button class="btn pri" id="addTask" hidden>New task</button>
+  </div>
+  <div id="taskList"></div>
+  <div class="empty" id="tEmpty" hidden></div>
+ </div>
+</main>
+</div>
+</div>
+
+<!-- Job panel -->
+<div class="ov" id="ov" hidden>
+ <div class="pan" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="ph"><div><h2 id="pTitle">Job</h2><span class="sync" id="pMeta"></span></div><button class="btn" id="closeBtn">Close</button></div>
+  <form id="form">
+   <fieldset id="fs" style="border:0;padding:0;margin:0">
+   <div class="grid">
+    <div class="f full"><label for="f_name">Job name</label><input id="f_name" name="name" placeholder="e.g. Helm • Sioux Falls duplex"></div>
+    <div class="f full"><label for="f_scope">Scope</label><textarea id="f_scope" name="scope" rows="2" placeholder="What the job is"></textarea></div>
+    <div class="f"><label for="f_category">Kind</label><select id="f_category" name="category"><option value="job">Job</option><option value="lead">Lead / proposal</option></select></div>
+    <div class="f"><label for="f_invoiceNo">Invoice #</label><input id="f_invoiceNo" name="invoiceNo"></div>
+    <div class="f full"><label for="f_po">PO number(s)</label><input id="f_po" name="po"></div>
+    <div class="f"><label for="f_group">Purchasing group</label><input id="f_group" name="group" list="groups"></div>
+    <div class="f"><label for="f_contact">Point of contact</label><input id="f_contact" name="contact" list="contacts"></div>
+    <div class="f"><label for="f_type">Type of work</label><input id="f_type" name="type" list="types"></div>
+    <div class="f"><label for="f_branch">Branch</label><input id="f_branch" name="branch" list="branches"></div>
+    <div class="f full"><label for="f_location">Location</label><input id="f_location" name="location"></div>
+    <div class="f"><label for="f_estPay">Expected payment date</label><input id="f_estPay" name="estPay" type="date"></div>
+   </div>
+   <div class="sec">Money</div>
+   <div class="grid">
+    <div class="f full"><label for="f_amount">Job total (PO amount)</label><input id="f_amount" name="amount" inputmode="decimal"></div>
+    <div class="f"><label for="f_materials">Materials cost</label><input id="f_materials" name="materials" inputmode="decimal"></div>
+    <div class="f"><label for="f_labor">Labor cost</label><input id="f_labor" name="labor" inputmode="decimal"></div>
+    <div class="f"><label for="f_inspection">In-house inspection cost</label><input id="f_inspection" name="inspection" inputmode="decimal"></div>
+    <div class="f"><label for="f_other">Other expenses</label><input id="f_other" name="other" inputmode="decimal"></div>
+   </div>
+   <div class="res"><div><b id="rExp">—</b><span>Expenses total</span></div><div><b id="rGp">—</b><span>Gross profit</span></div><div><b id="rPct">—</b><span>Margin</span></div></div>
+   <div class="sec">Folder checklist</div>
+   <div id="stages"></div>
+   <div class="sec">Notes</div>
+   <div class="f"><textarea id="f_notes" name="notes" rows="4" aria-label="Job notes"></textarea></div>
+   </fieldset>
+   <div id="jobTaskWrap"><div class="sec">Tasks</div><div class="jt" id="jobTasks"></div><button class="btn" type="button" id="jobTaskBtn" style="margin-top:10px">Add task for this job</button></div>
+   <div class="act">
+    <button class="btn pri" type="submit" id="saveBtn">Save job</button>
+    <button class="btn" type="button" id="jobPdf">Job PDF</button>
+    <button class="btn" type="button" id="delBtn">Delete</button>
+    <span class="warn" id="formMsg"></span>
+   </div>
+  </form>
+ </div>
+</div>
+
+<!-- Task panel -->
+<div class="ov" id="tov" hidden>
+ <div class="pan" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="ph"><div><h2 id="tTitle">Task</h2><span class="sync" id="tMeta"></span></div><button class="btn" id="tClose">Close</button></div>
+  <div class="ans" id="ansBox" hidden>
+   <div class="sec" id="ansLabel">Fill this in</div>
+   <p class="sync" id="ansCur" style="margin-top:0"></p>
+   <div class="f"><label for="ansIn" id="ansFor">Value</label><input id="ansIn"></div>
+   <div class="row"><button class="btn pri" type="button" id="ansSave">Save to job</button><span class="warn" id="ansMsg"></span></div>
+  </div>
+  <form id="tform">
+   <fieldset id="tfs" style="border:0;padding:0;margin:0">
+   <div class="grid">
+    <div class="f full"><label>Kind of task</label><div class="seg" id="t_kind"><button type="button" data-k="note" aria-pressed="true">Message</button><button type="button" data-k="field" aria-pressed="false">Ask for a job detail</button></div></div>
+    <div class="f full" id="titleWrap"><label for="t_title">Task</label><input id="t_title" maxlength="200" placeholder="e.g. Send invoice to Paula"></div>
+    <div class="f"><label for="t_who">Assign to</label><select id="t_who" required></select></div>
+    <div class="f"><label for="t_pri">Priority</label><select id="t_pri"><option value="low">Low</option><option value="normal" selected>Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
+    <div class="f"><label for="t_due">Due date</label><input id="t_due" type="date"></div>
+    <div class="f full"><label for="t_job" id="t_jobLbl">Job (optional)</label><select id="t_job"></select></div>
+    <div class="f full" id="fieldWrap" hidden><label for="t_field">What do you need from them?</label><select id="t_field"></select><span class="sub" id="t_cur"></span></div>
+    <div class="f full"><label for="t_details" id="t_detLbl">Details</label><textarea id="t_details" rows="4" maxlength="4000"></textarea></div>
+   </div>
+   </fieldset>
+   <div class="act">
+    <button class="btn pri" type="submit" id="tSave">Save and send</button>
+    <button class="btn" type="button" id="tDone">Mark done</button>
+    <button class="btn" type="button" id="tDel">Delete</button>
+    <span class="warn" id="tMsg"></span>
+   </div>
+  </form>
+ </div>
+</div>
+
+<!-- Admin panel -->
+<div class="ov" id="adm" hidden>
+ <div class="pan" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+  <div class="ph"><div><h2 id="aTitle">Users</h2><span class="sync">Approve people and set what they can do.</span></div><button class="btn" id="admClose">Close</button></div>
+  <p class="sync"><b>Viewer</b> can look. <b>Editor</b> can add and change jobs. <b>Admin</b> can also manage users. <b>Removed</b> blocks the account.</p>
+  <div id="users"></div>
+  <div class="sec">Auto-assign tasks</div>
+  <p class="sync">Pick who's in the rotation. When a task is set to "Auto-assign", it goes to the next person in line, round-robin. You can also hand out everything in the Unassigned queue at once.</p>
+  <label class="row" style="margin-top:0"><input type="checkbox" id="autoOn" style="width:22px;height:22px;accent-color:var(--acc)"> Turn on auto-assign</label>
+  <div id="autoPeople" style="margin:8px 0"></div>
+  <div class="row"><button class="btn" id="autoSave">Save rotation</button><button class="btn" id="autoRun">Assign all unassigned tasks now</button></div>
+  <p class="sync" id="autoMsg" role="status"></p>
+  <div class="sec">Data</div>
+  <p class="sync">Back up everything to a file, or load a data file. Loading adds or replaces jobs with the same id and never deletes others.</p>
+  <div class="row">
+   <button class="btn" id="backupBtn">Download backup</button>
+   <label class="btn" style="display:inline-flex;align-items:center">Load data file<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+  </div>
+  <p class="sync" id="dataMsg" role="status"></p>
+ </div>
+</div>
+
+<datalist id="groups"></datalist><datalist id="contacts"></datalist><datalist id="types"></datalist><datalist id="branches"></datalist>
+
+<script type="module">
+import { firebaseConfig, siteTitle } from "./config.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, collection, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, getDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+document.title = siteTitle; document.querySelectorAll(".ttl").forEach(e => e.textContent = siteTitle);
+
+if (String(firebaseConfig.apiKey).startsWith("PASTE")) {
+  $("loading").innerHTML = '<p class="warn" style="max-width:420px">Firebase isn\'t set up yet. Paste your project\'s config into config.js (see README.md).</p>';
+  throw new Error("config.js not filled in");
+}
+const fb = initializeApp(firebaseConfig);
+const auth = getAuth(fb);
+const db = getFirestore(fb);
+
+/* ---------- helpers ---------- */
+const STAGES=[["inspReq","Inspection requested"],["inspDone","Inspection completed"],["estSent","Estimate sent"],["estOk","Estimate approved"],["poIssued","PO issued"],["workStart","Work started"],["workDone","Work completed"],["invoiceSent","Invoice sent"],["expEntered","All expenses entered"],["expPaid","Expenses paid"],["invoicePaid","Invoice paid"],["sheetDone","Spreadsheet completed"],["jobDone","Job closed complete"]];
+const FILTERS=[["all","All"],["active","Hide closed"],["open","Not done"],["bill","Needs invoice"],["inv","Waiting on payment"],["paid","Paid"],["closed","Closed"],["lead","Leads"]];
+const isLead=j=>j.category==="lead";
+const FIELDS=[...STAGES.map(([k,l])=>({k,l:l+" date",g:"stage",t:"date"})),
+  {k:"amount",l:"Job total (PO amount)",g:"top",t:"money"},{k:"materials",l:"Materials cost",g:"top",t:"money"},{k:"labor",l:"Labor cost",g:"top",t:"money"},
+  {k:"inspection",l:"In-house inspection cost",g:"top",t:"money"},{k:"other",l:"Other expenses",g:"top",t:"money"},
+  {k:"po",l:"PO number(s)",g:"top",t:"text"},{k:"invoiceNo",l:"Invoice number",g:"top",t:"text"},{k:"estPay",l:"Expected payment date",g:"top",t:"date"},{k:"location",l:"Location",g:"top",t:"text"},{k:"contact",l:"Point of contact",g:"top",t:"text"}];
+const PRI={urgent:0,high:1,normal:2,low:3};
+const ROLES=[["pending","Pending"],["viewer","Viewer"],["editor","Editor"],["admin","Admin"],["removed","Removed"]];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(String(v??"").replace(/[$,\s]/g,""));return isFinite(n)?n:0};
+const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const short=n=>Math.abs(n)>=1e6?"$"+(n/1e6).toFixed(2)+"M":Math.abs(n)>=1e4?"$"+Math.round(n/1e3)+"K":money(n);
+const fieldVal=(j,f)=>{if(!j||!f)return"";if(f.g==="stage"){const s=sd(j,f.k);return s.d?fdate(s.d):s.x?"checked, no date":""}const v=j[f.k];if(f.t==="date")return v?fdate(v):"";return f.t==="money"?(num(v)?money(num(v)):""):String(v||"")};
+const fdate=d=>{if(!d)return"";const[y,m,dd]=d.split("-");return +m+"/"+ +dd+"/"+y.slice(2)};
+const today=()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")};
+const sd=(j,k)=>(j.stages&&j.stages[k])||{};
+const exp=j=>num(j.materials)+num(j.labor)+num(j.inspection)+num(j.other);
+function status(j){
+  if(isLead(j))return["lead","Lead"];
+  if(sd(j,"jobDone").x||sd(j,"jobDone").d)return["closed","Closed"];
+  if(sd(j,"invoicePaid").d||sd(j,"invoicePaid").x)return["paid","Paid"];
+  if(sd(j,"invoiceSent").d||sd(j,"invoiceSent").x||j.waiting)return["inv","Waiting on payment"];
+  if(sd(j,"workDone").d||sd(j,"workDone").x)return["bill","Needs invoice"];
+  return["open","Not done"];
+}
+const authErr=e=>({"auth/invalid-credential":"Wrong email or password.","auth/wrong-password":"Wrong email or password.","auth/user-not-found":"No account with that email.","auth/email-already-in-use":"That email already has an account. Sign in instead.","auth/weak-password":"Use a longer password (at least 8 characters).","auth/too-many-requests":"Too many tries. Wait a few minutes and try again.","auth/popup-closed-by-user":"","auth/popup-blocked":"Your browser blocked the sign-in window. Allow pop-ups for this site and try again.","auth/unauthorized-domain":"This web address isn't allowed yet. Add it under Firebase > Authentication > Settings > Authorized domains."}[e.code] ?? "Something went wrong. Try again.");
+const showOnly=id=>{for(const s of["loading","signin","pending","app"])$(s).hidden=s!==id};
+
+/* ---------- state ---------- */
+let autoCfg={enabled:false,uids:[],next:0};
+let me=null, myRole="", jobs=[], users=[], people=[], tasks=[], view=[], filter="all", editId=null, taskId=null, tfilter="mine", peopleLoaded=false;
+let unsub=[];
+const canEdit=()=>myRole==="editor"||myRole==="admin";
+const isAdmin=()=>myRole==="admin";
+try{const f=localStorage.getItem("ws-filter");if(FILTERS.some(x=>x[0]==f))filter=f}catch(e){}
+const stamp=()=>({updatedAt:Date.now(),updatedBy:me.displayName||me.email||"",updatedByUid:me.uid});
+
+/* ---------- sign in ---------- */
+let mode="in",pendingName="";
+$("modeBtn").addEventListener("click",()=>{mode=mode==="in"?"up":"in";$("nameWrap").hidden=mode==="in";$("authSubmit").textContent=mode==="in"?"Sign in":"Create account";$("modeBtn").textContent=mode==="in"?"Create an account":"I already have an account";$("a_pw").autocomplete=mode==="in"?"current-password":"new-password";$("authMsg").textContent=""});
+$("googleBtn").addEventListener("click",async()=>{$("authMsg").textContent="";try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$("authMsg").textContent=authErr(e)}});
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("authMsg").textContent="";const email=$("a_email").value.trim(),pw=$("a_pw").value;
+  $("authSubmit").disabled=true;
+  try{
+    if(mode==="in")await signInWithEmailAndPassword(auth,email,pw);
+    else{const name=$("a_name").value.trim();if(!name){$("authMsg").textContent="Enter your name so the admin knows who you are.";$("authSubmit").disabled=false;return}
+      pendingName=name;const c=await createUserWithEmailAndPassword(auth,email,pw);await updateProfile(c.user,{displayName:name});$("me").textContent=name}
+  }catch(err){$("authMsg").textContent=authErr(err)}
+  $("authSubmit").disabled=false;
+});
+$("resetBtn").addEventListener("click",async()=>{const email=$("a_email").value.trim();if(!email){$("authMsg").textContent="Type your email above first, then tap Forgot password.";return}
+  try{await sendPasswordResetEmail(auth,email);$("authMsg").textContent="If that email has an account, a reset link is on its way."}catch(e){$("authMsg").textContent=authErr(e)}});
+for(const b of["outBtn","pendingOut"])$(b).addEventListener("click",()=>signOut(auth));
+
+async function ensureUserDoc(u){
+  const ref=doc(db,"users",u.uid);const s=await getDoc(ref);
+  if(!s.exists())await setDoc(ref,{email:u.email||"",name:u.displayName||pendingName||u.email||"",role:"pending",createdAt:Date.now()});
+}
+
+onAuthStateChanged(auth,async u=>{
+  unsub.forEach(f=>f());unsub=[];stopData();if(usersUnsub){usersUnsub();usersUnsub=null}jobs=[];users=[];me=u;myRole="";closePanels();
+  if(!u){showOnly("signin");return}
+  showOnly("loading");
+  try{await ensureUserDoc(u)}catch(e){showOnly("pending");$("pendingMsg").textContent="Couldn't load your account. Check your connection and reload.";return}
+  unsub.push(onSnapshot(doc(db,"users",u.uid),s=>{
+    const r=s.exists()?s.data().role:"pending";
+    if(r===myRole)return;
+    const was=myRole;myRole=r;
+    if(r==="viewer"||r==="editor"||r==="admin"){startApp(was)}
+    else{stopData();showOnly("pending");$("pendingMsg").textContent=r==="removed"?"Your access has been removed. Ask the admin if you think this is a mistake.":"Your account is waiting for an admin to approve it. This page will open by itself once you're approved."}
+  },()=>{showOnly("pending");$("pendingMsg").textContent="Couldn't load your account. Reload the page to try again."}));
+});
+
+let dataUnsub=[],usersUnsub=null,usersLoaded=false,syncing=false;
+function stopData(){dataUnsub.forEach(f=>f());dataUnsub=[]}
+function startApp(was){
+  showOnly("app");
+  $("me").textContent=me.displayName||pendingName||me.email;$("myRole").textContent=ROLES.find(r=>r[0]===myRole)[1];
+  $("addBtn").hidden=!canEdit();$("adminBtn").hidden=!isAdmin();$("addTask").hidden=!canEdit();$("jobTaskBtn").hidden=!canEdit();
+  showView(location.hash==="#tasks"?"tasks":"jobs");
+  $("notes").readOnly=!canEdit();$("saveNotes").hidden=!canEdit();
+  if(dataUnsub.length===0){
+    const t=setTimeout(()=>{$("sync").textContent="Can't reach the database yet. Check your connection."},10000);
+    dataUnsub.push(onSnapshot(collection(db,"jobs"),s=>{clearTimeout(t);jobs=s.docs.map(d=>({id:d.id,...d.data()}));$("sync").textContent="Live · updates for everyone";render()},
+      e=>{clearTimeout(t);$("sync").textContent="Lost connection to the jobs. Reload the page."}));
+    dataUnsub.push(onSnapshot(collection(db,"tasks"),s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));renderTasks();renderAuto();if(!$("ov").hidden&&editId)renderJobTasks(editId)},()=>{}));
+    dataUnsub.push(onSnapshot(doc(db,"settings","autoAssign"),s=>{autoCfg=s.exists()?s.data():{enabled:false,uids:[],next:0};renderAuto()},()=>{}));
+    dataUnsub.push(onSnapshot(collection(db,"people"),s=>{people=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));peopleLoaded=true;syncPeople();renderAuto()},()=>{}));
+    dataUnsub.push(onSnapshot(doc(db,"board","notes"),s=>{const v=s.exists()?s.data().text||"":"";const ta=$("notes");if(document.activeElement!==ta||ta.value===notesVer)ta.value=v;notesVer=v},()=>{}));
+  }
+  if(isAdmin()&&!usersUnsub)usersUnsub=onSnapshot(collection(db,"users"),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));usersLoaded=true;renderUsers();syncPeople()},()=>{});
+  if(!isAdmin()&&usersUnsub){usersUnsub();usersUnsub=null}
+  render();renderTasks();
+}
+
+/* ---------- list ---------- */
+$("chips").innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==filter}">${l} <span data-c="${k}"></span></button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;try{localStorage.setItem("ws-filter",filter)}catch(e){}document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f==filter));render()});
+$("q").addEventListener("input",render);$("sort").addEventListener("change",render);
+
+function render(){
+  const q=$("q").value.trim().toLowerCase(),srt=$("sort").value;
+  const counts={all:0,active:0};let tAll=0,tPaid=0,tOut=0,tBill=0;
+  for(const j of jobs){if(isLead(j)){counts.lead=(counts.lead||0)+1;continue}counts.all++;const s=status(j)[0];counts[s]=(counts[s]||0)+1;if(s!=="closed")counts.active++;const a=num(j.amount);tAll+=a;if(s=="paid"||s=="closed")tPaid+=a;else if(s=="inv")tOut+=a;else tBill+=a}
+  $("tAll").textContent=short(tAll);$("tPaid").textContent=short(tPaid);$("tOut").textContent=short(tOut);$("tBill").textContent=short(tBill);
+  document.querySelectorAll("[data-c]").forEach(s=>s.textContent=counts[s.dataset.c]||0);
+  let list=jobs.filter(j=>filter=="lead"?isLead(j):!isLead(j)&&(filter=="all"||(filter=="active"?status(j)[0]!="closed":status(j)[0]==filter)));
+  if(q)list=list.filter(j=>[j.name,j.po,j.contact,j.group,j.type,j.location,j.branch,j.notes,j.scope,j.invoiceNo].join(" ").toLowerCase().includes(q));
+  const key={est:j=>sd(j,"estSent").d||"",work:j=>sd(j,"workDone").d||"",amt:j=>num(j.amount),po:j=>String(j.name||j.po||"").toLowerCase()}[srt];
+  list.sort((a,b)=>{const x=key(a),y=key(b);if(srt=="po")return x.localeCompare(y);if(!x&&y)return 1;if(x&&!y)return -1;return x<y?1:x>y?-1:0});
+  view=list;
+  $("rows").innerHTML=list.map(j=>{const[s,l]=status(j),e=exp(j),a=num(j.amount),gp=a-e;
+    return `<tr data-id="${esc(j.id)}"><td class="po" data-l="Job">${esc(j.name||j.po)||"—"}${j.name&&j.po?`<span class="sub">${esc(j.po)}</span>`:""}</td><td data-l="Status"><span class="st s-${s}">${l}</span></td><td data-l="Group">${esc(j.group)}</td><td data-l="Contact">${esc(j.contact)}</td><td data-l="Work">${esc(j.scope||j.type)}<span class="sub">${esc(j.location)}${j.branch?" · "+esc(j.branch):""}</span></td><td class="dt" data-l="Estimate">${fdate(sd(j,"estSent").d)}</td><td class="dt" data-l="Completed">${fdate(sd(j,"workDone").d)}</td><td class="dt" data-l="Invoiced">${fdate(sd(j,"invoiceSent").d)}${j.invoiceNo?`<span class="sub">#${esc(j.invoiceNo)}</span>`:""}</td><td class="dt" data-l="Paid">${fdate(sd(j,"invoicePaid").d)||(j.estPay?`<span class="sub">Est. ${fdate(j.estPay)}</span>`:"")}</td><td class="num" data-l="Amount">${a?money(a):""}</td><td class="num" data-l="Gross profit">${e&&a?money(gp)+`<span class="gp"> ${Math.round(gp/a*100)}%</span>`:""}</td></tr>`}).join("");
+  $("empty").hidden=list.length>0;$("empty").textContent=filter==="lead"?"No leads.":jobs.length?"No jobs match.":(canEdit()?"No jobs yet. Tap New job to add the first one.":"No jobs yet.");
+  const uniq=f=>[...new Set(jobs.map(j=>j[f]).filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">`).join("");
+  $("groups").innerHTML=uniq("group");$("contacts").innerHTML=uniq("contact");$("types").innerHTML=uniq("type");$("branches").innerHTML=uniq("branch");
+}
+$("rows").addEventListener("click",e=>{const r=e.target.closest("tr");if(r)openJob(r.dataset.id)});
+
+/* ---------- job panel ---------- */
+const form=$("form");
+function calc(){const a=num(form.amount.value),e=num(form.materials.value)+num(form.labor.value)+num(form.inspection.value)+num(form.other.value);
+  $("rExp").textContent=e?money(e):"—";$("rGp").textContent=e&&a?money(a-e):"—";$("rPct").textContent=e&&a?Math.round((a-e)/a*100)+"%":"—"}
+form.addEventListener("input",calc);
+function openJob(id){
+  editId=id;const j=jobs.find(x=>x.id==id)||{stages:{}};
+  $("pTitle").textContent=id?(j.name||"PO "+(j.po||"")):"New job";
+  $("pMeta").textContent=j.updatedAt?`Last saved ${new Date(j.updatedAt).toLocaleString()}${j.updatedBy?" by "+j.updatedBy:""}`:"";
+  for(const k of["name","po","group","contact","type","branch","location","notes","scope","invoiceNo","estPay"])form[k].value=j[k]||"";form.category.value=j.category||"job";
+  for(const k of["amount","materials","labor","inspection","other"])form[k].value=j[k]?num(j[k]).toFixed(2):"";
+  $("stages").innerHTML=STAGES.map(([k,l])=>{const s=sd(j,k);return `<div class="stg"><input type="checkbox" id="c_${k}" ${s.x||s.d?"checked":""} aria-label="${l} done"><label for="c_${k}">${l}</label><input type="date" id="d_${k}" value="${esc(s.d||"")}" aria-label="${l} date"></div>`}).join("");
+  $("fs").disabled=!canEdit();$("saveBtn").hidden=!canEdit();$("delBtn").hidden=!id||!canEdit();$("delBtn").textContent="Delete";$("jobPdf").hidden=!id;
+  $("formMsg").textContent=canEdit()?"":"View only. Ask an admin for Editor access to make changes.";
+  $("jobTaskWrap").hidden=!id;if(id)renderJobTasks(id);
+  calc();$("ov").hidden=false;if(canEdit())form.name.focus();
+}
+$("stages").addEventListener("change",e=>{if(e.target.type=="date"&&e.target.value)$("c_"+e.target.id.slice(2)).checked=true});
+function closePanels(){$("ov").hidden=true;$("adm").hidden=true;$("tov").hidden=true;editId=null;taskId=null}
+$("closeBtn").addEventListener("click",closePanels);$("admClose").addEventListener("click",closePanels);
+for(const o of["ov","adm","tov"])$(o).addEventListener("click",e=>{if(e.target==$(o))closePanels()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closePanels()});
+$("addBtn").addEventListener("click",()=>openJob(null));
+
+const saveErr=e=>e&&e.code==="permission-denied"?"You don't have permission to change this.":"Couldn't save. Check your connection and try again.";
+form.addEventListener("submit",async e=>{
+  e.preventDefault();if(!canEdit())return;
+  const old=jobs.find(x=>x.id==editId)||{};
+  const d={};for(const k of["name","po","group","contact","type","branch","location","notes","scope","invoiceNo","estPay"])d[k]=form[k].value.trim();d.category=form.category.value;
+  for(const k of["amount","materials","labor","inspection","other"])d[k]=num(form[k].value);
+  d.stages={};for(const[k]of STAGES){const x=$("c_"+k).checked,dt=$("d_"+k).value;if(x||dt)d.stages[k]={x,d:dt}}
+  d.waiting=!!old.waiting&&!d.stages.invoicePaid;Object.assign(d,stamp());
+  $("saveBtn").disabled=true;$("formMsg").textContent="Saving…";
+  try{await setDoc(editId?doc(db,"jobs",editId):doc(collection(db,"jobs")),d);closePanels()}catch(err){$("formMsg").textContent=saveErr(err)}
+  $("saveBtn").disabled=false;
+});
+$("delBtn").addEventListener("click",async()=>{
+  const b=$("delBtn");if(b.textContent=="Delete"){b.textContent="Tap again to delete";return}
+  try{await deleteDoc(doc(db,"jobs",editId));closePanels()}catch(err){$("formMsg").textContent=saveErr(err)}
+});
+
+let notesVer="";
+$("saveNotes").addEventListener("click",async()=>{$("notesMsg").textContent="Saving…";
+  try{notesVer=$("notes").value;await setDoc(doc(db,"board","notes"),{text:notesVer,...stamp()});$("notesMsg").textContent="Saved "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}catch(err){$("notesMsg").textContent=saveErr(err)}});
+
+/* ---------- admin ---------- */
+$("adminBtn").addEventListener("click",()=>{renderUsers();$("adm").hidden=false});
+function renderUsers(){
+  const order={pending:0,admin:1,editor:2,viewer:3,removed:4};
+  const list=[...users].sort((a,b)=>(order[a.role]??5)-(order[b.role]??5)||String(a.name).localeCompare(String(b.name)));
+  $("users").innerHTML=list.map(u=>`<div class="usr${u.role==="pending"?" pend":""}"><div><b>${esc(u.name||u.email)}</b>${u.id===me.uid?" (you)":""}<span class="sub">${esc(u.email)}${u.role==="pending"?" · waiting for approval":""}</span></div>
+    <select data-uid="${esc(u.id)}" aria-label="Role for ${esc(u.name||u.email)}" ${u.id===me.uid?"disabled":""}>${ROLES.map(([k,l])=>`<option value="${k}" ${k===u.role?"selected":""}>${l}</option>`).join("")}</select></div>`).join("")||'<p class="sync">No users yet.</p>';
+}
+$("users").addEventListener("change",async e=>{
+  const s=e.target.closest("select");if(!s)return;
+  const u=users.find(x=>x.id===s.dataset.uid);
+  try{const b=writeBatch(db);b.update(doc(db,"users",s.dataset.uid),{role:s.value});
+    if(ACTIVE.includes(s.value))b.set(doc(db,"people",s.dataset.uid),{name:u?.name||u?.email||"",role:s.value});else b.delete(doc(db,"people",s.dataset.uid));
+    await b.commit()}catch(err){$("dataMsg").textContent="Couldn't change that role.";renderUsers()}
+});
+function saveFile(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+$("backupBtn").addEventListener("click",()=>{
+  const out={exportedAt:new Date().toISOString(),jobs:Object.fromEntries(jobs.map(({id,...j})=>[id,j])),tasks:Object.fromEntries(tasks.map(({id,...t})=>[id,t])),notes:$("notes").value};
+  saveFile(`willscot-backup-${today()}.json`,new Blob([JSON.stringify(out,null,1)],{type:"application/json"}));
+});
+$("importFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;$("dataMsg").textContent="Loading…";
+  try{
+    const data=JSON.parse(await f.text());const ent=Object.entries(data.jobs||{});
+    const tent=Object.entries(data.tasks||{});
+    if(!ent.length&&!tent.length&&!data.notes){$("dataMsg").textContent="That file has no jobs in it.";return}
+    for(let i=0;i<ent.length;i+=400){const b=writeBatch(db);
+      for(const[id,j]of ent.slice(i,i+400)){if(!/^[\w-]{1,100}$/.test(id))continue;const c={...j};delete c.updatedAt;delete c.updatedBy;delete c.updatedByUid;b.set(doc(db,"jobs",id),{...c,...stamp()})}
+      await b.commit()}
+    const jobName=id=>{const j=data.jobs?.[id]||jobs.find(x=>x.id===id);return j?(j.name||"PO "+(j.po||"")):""};
+    for(let i=0;i<tent.length;i+=400){const b=writeBatch(db);
+      for(const[id,t]of tent.slice(i,i+400)){if(!/^[\w-]{1,100}$/.test(id))continue;const p=people.find(x=>x.id===t.assigneeUid);
+        b.set(doc(db,"tasks",id),{kind:t.kind==="field"?"field":"note",title:String(t.title||"Task").slice(0,200),details:String(t.details||""),due:t.due||"",priority:PRI[t.priority]!==undefined?t.priority:"normal",
+          assigneeUid:p?p.id:"",assigneeName:p?p.name:"",jobId:t.jobId||"",jobName:t.jobId?jobName(t.jobId):"",field:t.field||"",fieldLabel:t.fieldLabel||"",
+          status:t.status==="done"?"done":"open",doneAt:t.doneAt||null,answer:t.answer||"",createdAt:t.createdAt||Date.now(),createdByUid:me.uid,createdByName:me.displayName||me.email,...stamp()})}
+      await b.commit()}
+    if(typeof data.notes==="string")await setDoc(doc(db,"board","notes"),{text:data.notes,...stamp()});
+    const nl=ent.filter(([,j])=>j.category==="lead").length;$("dataMsg").textContent=`Loaded ${ent.length-nl} jobs, ${nl} leads and ${tent.length} tasks.`;
+  }catch(err){$("dataMsg").textContent=err instanceof SyntaxError?"That isn't a valid data file.":saveErr(err)}
+});
+
+/* ---------- views ---------- */
+const ACTIVE=["viewer","editor","admin"];
+function showView(v){
+  $("jobsView").hidden=v!=="jobs";$("tasksView").hidden=v!=="tasks";
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));
+  $("pdfBtn").hidden=v!=="jobs";$("addBtn").hidden=v!=="jobs"||!canEdit();
+  const h=v==="tasks"?"#tasks":"";if(location.hash!==h)history.replaceState(null,"",h||location.pathname);
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)showView(t.dataset.v)});
+window.addEventListener("hashchange",()=>{if(myRole&&ACTIVE.includes(myRole))showView(location.hash==="#tasks"?"tasks":"jobs")});
+
+/* keep the people list (names everyone can assign to) in step with users; admin only */
+async function syncPeople(){
+  if(!isAdmin()||!usersLoaded||!peopleLoaded||syncing)return;
+  const b=writeBatch(db);let n=0;
+  for(const u of users){const p=people.find(x=>x.id===u.id),want=ACTIVE.includes(u.role),name=u.name||u.email||"";
+    if(want&&(!p||p.name!==name||p.role!==u.role)){b.set(doc(db,"people",u.id),{name,role:u.role});n++}
+    if(!want&&p){b.delete(doc(db,"people",u.id));n++}}
+  for(const p of people)if(!users.some(u=>u.id===p.id)){b.delete(doc(db,"people",p.id));n++}
+  if(!n)return;syncing=true;try{await b.commit()}catch(e){}syncing=false;
+}
+
+/* ---------- tasks ---------- */
+const TFILTERS=[["mine","Assigned to me"],["sent","Assigned by me"],["queue","Unassigned"],["open","All open"],["done","Done"]];
+$("tchips").innerHTML=TFILTERS.map(([k,l])=>`<button class="chip" data-t="${k}" aria-pressed="${k===tfilter}">${l} <span data-tc="${k}"></span></button>`).join("");
+$("tchips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;tfilter=b.dataset.t;document.querySelectorAll("[data-t]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t===tfilter));renderTasks()});
+const jobLabel=j=>j?(j.name||"PO "+(j.po||"")):"";
+const isLate=t=>t.status!=="done"&&t.due&&t.due<today();
+function taskRow(t,showWho=true){
+  const due=t.due?`${isLate(t)?"Overdue · ":"Due "}${fdate(t.due)}`:"";
+  const sub=[showWho?(!t.assigneeUid?"Unassigned":t.assigneeUid===me.uid?"You":t.assigneeName):"",t.jobName?"Job: "+t.jobName:"",t.createdByUid!==me.uid&&t.createdByName?"From "+t.createdByName:""].filter(Boolean).join(" · ");
+  const mayTick=canEdit()||t.assigneeUid===me.uid;
+  const pr=t.priority&&t.priority!=="normal"&&t.status!=="done"?`<span class="pri ${esc(t.priority)}">${esc(t.priority[0].toUpperCase()+t.priority.slice(1))}</span>`:"";
+  const ask=t.kind==="field"?(t.status==="done"?`Answered: ${t.answer||"-"}`:t.assigneeUid===me.uid?"Tap to fill in":"Waiting for answer"):"";
+  const fieldTask=t.kind==="field"&&t.status!=="done";
+  return `<div class="task${t.status==="done"?" done":""}" data-tid="${esc(t.id)}"><input type="checkbox" data-tick="${esc(t.id)}" ${t.status==="done"?"checked":""} ${mayTick&&!fieldTask?"":"disabled"} aria-label="Done"><div><b>${pr}${esc(t.title)}</b><span class="sub">${esc([ask,sub].filter(Boolean).join(" · "))}</span></div><span class="due${isLate(t)?" late":""}">${esc(due)}</span></div>`;
+}
+function sortTasks(list){return list.sort((a,b)=>(a.status==="done")-(b.status==="done")||(PRI[a.priority]??2)-(PRI[b.priority]??2)||(a.due||"9999").localeCompare(b.due||"9999")||(b.createdAt||0)-(a.createdAt||0))}
+function renderTasks(){
+  if(!me)return;
+  const f={queue:t=>!t.assigneeUid&&t.status!=="done",mine:t=>t.assigneeUid===me.uid&&t.status!=="done",sent:t=>t.createdByUid===me.uid&&t.status!=="done",open:t=>t.status!=="done",done:t=>t.status==="done"};
+  document.querySelectorAll("[data-tc]").forEach(s=>s.textContent=tasks.filter(f[s.dataset.tc]).length);
+  const mine=tasks.filter(f.mine).length;$("myCount").textContent=mine;$("myCount").hidden=!mine;
+  const list=sortTasks(tasks.filter(f[tfilter]));
+  if(tfilter==="done")list.sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+  $("taskList").innerHTML=list.map(t=>taskRow(t,tfilter!=="mine")).join("");
+  $("tEmpty").hidden=list.length>0;$("tEmpty").textContent={queue:"Nothing waiting to be assigned.",mine:"Nothing assigned to you right now.",sent:"You haven't assigned any open tasks.",open:"No open tasks.",done:"No finished tasks yet."}[tfilter];
+}
+function renderJobTasks(jid){
+  const list=sortTasks(tasks.filter(t=>t.jobId===jid));
+  $("jobTasks").innerHTML=list.map(t=>taskRow(t)).join("")||'<p class="sync">No tasks for this job.</p>';
+}
+async function tick(id,done){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  try{await updateDoc(doc(db,"tasks",id),{status:done?"done":"open",doneAt:done?Date.now():null,...stamp()})}catch(e){alertMsg("Couldn't update that task.")}
+}
+const alertMsg=m=>{$("sync").textContent=m};
+for(const box of["taskList","jobTasks"])$(box).addEventListener("click",e=>{
+  const c=e.target.closest("[data-tick]");if(c){e.stopPropagation();tick(c.dataset.tick,c.checked);return}
+  const r=e.target.closest("[data-tid]");if(r){if(box==="jobTasks")$("ov").hidden=true;openTask(r.dataset.tid)}
+});
+$("addTask").addEventListener("click",()=>openTask(null));
+$("jobTaskBtn").addEventListener("click",()=>{const jid=editId;$("ov").hidden=true;openTask(null,jid)});
+
+let tkind="note";
+function setKind(k){
+  tkind=k;document.querySelectorAll("#t_kind button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+  $("titleWrap").hidden=k==="field";$("fieldWrap").hidden=k!=="field";
+  $("t_jobLbl").textContent=k==="field"?"Job":"Job (optional)";$("t_detLbl").textContent=k==="field"?"Note to them (optional)":"Details";
+  showCur();
+}
+function showCur(){const j=jobs.find(x=>x.id===$("t_job").value),f=FIELDS.find(x=>x.k===$("t_field").value);
+  $("t_cur").textContent=tkind==="field"&&j&&f?("Right now: "+(fieldVal(j,f)||"blank")):""}
+$("t_kind").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!$("tfs").disabled)setKind(b.dataset.k)});
+$("t_job").addEventListener("change",showCur);$("t_field").addEventListener("change",showCur);
+
+function openTask(id,jobId){
+  taskId=id;const t=tasks.find(x=>x.id===id)||{};
+  const mineOnly=!canEdit();
+  $("tTitle").textContent=id?(t.kind==="field"?"Info request":"Task"):"New task";
+  $("tMeta").textContent=id?`From ${t.createdByName||"?"} to ${t.assigneeUid===me.uid?"you":t.assigneeName||"?"}${t.createdAt?" · "+new Date(t.createdAt).toLocaleDateString():""}${t.status==="done"?" · done"+(t.doneAt?" "+new Date(t.doneAt).toLocaleDateString():""):""}`:"";
+  const who=people.length?people:[{id:me.uid,name:me.displayName||me.email}];
+  $("t_who").innerHTML='<option value="">Unassigned (queue)</option>'+(autoCfg.enabled&&canEdit()?'<option value="__auto">Auto-assign (next in rotation)</option>':"")+who.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.id===me.uid?" (you)":""}</option>`).join("");
+  const js=[...jobs].sort((a,b)=>jobLabel(a).localeCompare(jobLabel(b)));
+  $("t_job").innerHTML='<option value="">'+(t.kind==="field"?"Choose a job":"No job")+'</option>'+js.map(j=>`<option value="${esc(j.id)}">${esc(jobLabel(j))}${j.name&&j.po?" ("+esc(j.po)+")":""}</option>`).join("");
+  $("t_field").innerHTML=FIELDS.map(f=>`<option value="${f.k}">${esc(f.l)}</option>`).join("");
+  $("t_title").value=t.title||"";$("t_who").value=t.assigneeUid||"";$("t_due").value=t.due||"";$("t_pri").value=t.priority||"normal";
+  $("t_job").value=t.jobId||jobId||"";$("t_field").value=t.field||"inspDone";$("t_details").value=t.details||"";
+  $("tfs").disabled=mineOnly;$("tSave").hidden=mineOnly;$("tSave").textContent=id?"Save":"Save and send";
+  setKind(t.kind||"note");
+  // the answer box, for the person a detail request is assigned to
+  const f=FIELDS.find(x=>x.k===t.field),j=jobs.find(x=>x.id===t.jobId);
+  const answering=id&&t.kind==="field"&&t.status!=="done"&&t.assigneeUid===me.uid&&f&&j;
+  $("ansBox").hidden=!answering;$("ansMsg").textContent="";
+  if(answering){
+    $("ansLabel").textContent=f.l;$("ansFor").textContent=`${f.l} for ${jobLabel(j)}`;
+    $("ansCur").textContent=[t.details?`Note: ${t.details}`:"",`Right now: ${fieldVal(j,f)||"blank"}`].filter(Boolean).join(" · ");
+    const inp=$("ansIn");inp.type=f.t==="date"?"date":"text";inp.inputMode=f.t==="money"?"decimal":"";inp.placeholder=f.t==="money"?"0.00":"";
+    inp.value=f.g==="stage"?(sd(j,f.k).d||""):f.t==="date"?(j[f.k]||""):f.t==="money"?(num(j[f.k])?num(j[f.k]).toFixed(2):""):(j[f.k]||"");
+  }
+  const fieldOpen=t.kind==="field"&&t.status!=="done";
+  $("tDone").hidden=!id||!(canEdit()||t.assigneeUid===me.uid)||(fieldOpen&&!canEdit());$("tDone").textContent=t.status==="done"?"Reopen":fieldOpen?"Close without answer":"Mark done";
+  $("tDel").hidden=!id||!(isAdmin()||t.createdByUid===me.uid);$("tDel").textContent="Delete";
+  $("tMsg").textContent="";$("tov").hidden=false;
+  if(answering)$("ansIn").focus();else if(!mineOnly&&!id)(tkind==="field"?$("t_who"):$("t_title")).focus();
+}
+$("ansSave").addEventListener("click",async()=>{
+  const t=tasks.find(x=>x.id===taskId);if(!t)return;const f=FIELDS.find(x=>x.k===t.field),j=jobs.find(x=>x.id===t.jobId);
+  if(!f||!j){$("ansMsg").textContent="That job no longer exists.";return}
+  const raw=$("ansIn").value.trim();if(!raw){$("ansMsg").textContent="Enter a value first.";return}
+  if(f.t==="money"&&!isFinite(parseFloat(raw.replace(/[$,\s]/g,"")))){$("ansMsg").textContent="Enter a dollar amount.";return}
+  const upd={fromTask:t.id,...stamp()};let shown;
+  if(f.g==="stage"){if(j.stages)upd["stages."+f.k]={x:true,d:raw};else upd.stages={[f.k]:{x:true,d:raw}};shown=fdate(raw)}
+  else if(f.t==="money"){upd[f.k]=num(raw);shown=money(num(raw))}
+  else if(f.t==="date"){upd[f.k]=raw;shown=fdate(raw)}
+  else{upd[f.k]=raw.slice(0,500);shown=raw.slice(0,500)}
+  $("ansSave").disabled=true;$("ansMsg").textContent="Saving…";
+  try{const b=writeBatch(db);
+    b.update(doc(db,"jobs",j.id),upd);
+    b.update(doc(db,"tasks",t.id),{status:"done",doneAt:Date.now(),answer:shown,...stamp()});
+    await b.commit();closePanels();$("sync").textContent=`Saved ${f.l} to ${jobLabel(j)}.`;
+  }catch(e){$("ansMsg").textContent=saveErr(e)}
+  $("ansSave").disabled=false;
+});
+$("tDone").addEventListener("click",async()=>{const t=tasks.find(x=>x.id===taskId);if(!t)return;await tick(taskId,t.status!=="done");closePanels()});
+$("tDel").addEventListener("click",async()=>{const b=$("tDel");if(b.textContent==="Delete"){b.textContent="Tap again to delete";return}
+  try{await deleteDoc(doc(db,"tasks",taskId));closePanels()}catch(e){$("tMsg").textContent=saveErr(e)}});
+$("tform").addEventListener("submit",async e=>{
+  e.preventDefault();if(!canEdit())return;
+  const old=tasks.find(x=>x.id===taskId),uid=$("t_who").value,p=people.find(x=>x.id===uid),j=jobs.find(x=>x.id===$("t_job").value),f=FIELDS.find(x=>x.k===$("t_field").value);
+  let assignUid=uid,pick=null;
+  if(uid==="__auto"){pick=autoPick();if(!pick){$("tMsg").textContent="Auto-assign has nobody in its rotation. Set it up under Users, or pick a person.";return}assignUid=pick.uid}
+  const ap=people.find(x=>x.id===assignUid);
+  let title=$("t_title").value.trim();
+  if(tkind==="field"){if(!j){$("tMsg").textContent="Choose which job the detail is for.";return}title=`${f.l} for ${jobLabel(j)}`}
+  else if(!title){$("tMsg").textContent="Write what the task is.";return}
+  const d={kind:tkind,title:title.slice(0,200),details:$("t_details").value.trim(),due:$("t_due").value,priority:$("t_pri").value,assigneeUid:assignUid,assigneeName:ap?ap.name:(assignUid===me.uid?(me.displayName||me.email):""),jobId:j?j.id:"",jobName:j?jobLabel(j):"",field:tkind==="field"?f.k:"",fieldLabel:tkind==="field"?f.l:"",...stamp()};
+  if(!old)Object.assign(d,{status:"open",doneAt:null,answer:"",createdAt:Date.now(),createdByUid:me.uid,createdByName:me.displayName||me.email});
+  $("tSave").disabled=true;$("tMsg").textContent="Saving…";
+  try{
+    const ref=old?doc(db,"tasks",old.id):doc(collection(db,"tasks"));
+    if(old)await updateDoc(ref,d);else await setDoc(ref,d);
+    if(pick){try{await updateDoc(doc(db,"settings","autoAssign"),{next:pick.next})}catch(err){}}
+    if(assignUid&&assignUid!==me.uid&&(!old||old.assigneeUid!==assignUid)){try{await sendTaskEmail({...old,...d})}catch(err){}}
+    closePanels();
+  }catch(err){$("tMsg").textContent=saveErr(err)}
+  $("tSave").disabled=false;
+});
+async function sendTaskEmail(t){
+  const link=location.origin+location.pathname+"#tasks";
+  const from=t.createdByName||me.displayName||me.email,isF=t.kind==="field",pri=t.priority&&t.priority!=="normal"?t.priority[0].toUpperCase()+t.priority.slice(1):"";
+  const intro=isF?`${from} needs you to fill in the ${t.fieldLabel} for ${t.jobName}. Open the task, enter it, and it saves straight to the job.`:`${from} assigned you a task in ${siteTitle}.`;
+  const lines=[intro,"",`Task: ${t.title}`,pri?`Priority: ${pri}`:"",t.due?`Due: ${fdate(t.due)}`:"",t.jobName?`Job: ${t.jobName}`:"",t.details?`\n${t.details}`:"","",`Open it: ${link}`].filter(x=>x!=="");
+  const row=(k,v)=>v?`<tr><td style="padding:4px 12px 4px 0;color:#6b6560">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`:"";
+  const html=`<div style="font-family:Arial,sans-serif;font-size:15px;color:#141210;max-width:560px"><div style="border-top:5px solid #ff4a1c;padding-top:14px"><p>${esc(intro)}</p><table>${row("Task",t.title)}${row("Priority",pri)}${row("Due",t.due?fdate(t.due):"")}${row("Job",t.jobName)}</table>${t.details?`<p style="white-space:pre-wrap">${esc(t.details)}</p>`:""}<p><a href="${esc(link)}" style="display:inline-block;background:#ff4a1c;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:bold">Open task</a></p></div></div>`;
+  await addDoc(collection(db,"mail"),{toUids:[t.assigneeUid],message:{subject:`${isF?"Info needed":pri==="Urgent"?"Urgent task":"New task"}: ${t.title}`.slice(0,150),text:lines.join("\n"),html},createdByUid:me.uid,createdAt:Date.now()});
+}
+
+/* ---------- auto-assign ---------- */
+function autoList(){return (autoCfg.uids||[]).filter(u=>people.some(p=>p.id===u))}
+function autoPick(offset=0){
+  if(!autoCfg.enabled)return null;const list=autoList();if(!list.length)return null;
+  const n=(autoCfg.next||0)+offset;return{uid:list[n%list.length],next:n+1};
+}
+function renderAuto(){
+  if(!isAdmin())return;
+  $("autoOn").checked=!!autoCfg.enabled;
+  const inRot=new Set(autoCfg.uids||[]);
+  $("autoPeople").innerHTML=people.map(p=>`<label class="row" style="margin:0;min-height:40px"><input type="checkbox" data-au="${esc(p.id)}" ${inRot.has(p.id)?"checked":""} style="width:22px;height:22px;accent-color:var(--acc)"> ${esc(p.name)}${p.role==="viewer"?' <span class="sub" style="display:inline">(Viewer)</span>':""}</label>`).join("")||'<p class="sync">Approve people first, then pick them here.</p>';
+  const q=tasks.filter(t=>!t.assigneeUid&&t.status!=="done").length;
+  $("autoRun").textContent=`Assign all unassigned tasks now (${q})`;$("autoRun").disabled=!q;
+}
+$("autoSave").addEventListener("click",async()=>{
+  const uids=[...document.querySelectorAll("[data-au]:checked")].map(c=>c.dataset.au);
+  try{await setDoc(doc(db,"settings","autoAssign"),{enabled:$("autoOn").checked,uids,next:autoCfg.next||0,mode:"round-robin",...stamp()});$("autoMsg").textContent="Saved."}
+  catch(e){$("autoMsg").textContent=saveErr(e)}
+});
+$("autoRun").addEventListener("click",async()=>{
+  const q=sortTasks(tasks.filter(t=>!t.assigneeUid&&t.status!=="done"));
+  if(!autoCfg.enabled||!autoList().length){$("autoMsg").textContent="Turn on auto-assign and save a rotation first.";return}
+  const b=$("autoRun");if(!b.dataset.sure){b.dataset.sure="1";b.textContent=`Tap again to hand out ${q.length} tasks`;return}
+  delete b.dataset.sure;b.disabled=true;$("autoMsg").textContent="Assigning…";
+  try{
+    const batch=writeBatch(db);const sent=[];let last=autoCfg.next||0;
+    q.forEach((t,i)=>{const pk=autoPick(i);const p=people.find(x=>x.id===pk.uid);last=pk.next;
+      batch.update(doc(db,"tasks",t.id),{assigneeUid:pk.uid,assigneeName:p?p.name:"",...stamp()});sent.push({...t,assigneeUid:pk.uid,assigneeName:p?p.name:""})});
+    batch.update(doc(db,"settings","autoAssign"),{next:last});
+    await batch.commit();
+    for(const t of sent)if(t.assigneeUid!==me.uid){try{await sendTaskEmail(t)}catch(e){}}
+    $("autoMsg").textContent=`Assigned ${sent.length} tasks.`;
+  }catch(e){$("autoMsg").textContent=saveErr(e)}
+  b.disabled=false;renderAuto();
+});
+
+/* ---------- PDF ---------- */
+const loadJs=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t)});
+let libs=null;
+const getLibs=()=>libs||(libs=loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js").then(()=>loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js")).catch(e=>{libs=null;throw e}));
+const t1=s=>String(s??"").replace(/…/g,"...").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/[^\x00-\xff]/g,"");
+const ACC=[255,74,28];
+function head(d,title,sub){d.setFont("helvetica","bold");d.setFontSize(20);d.text(t1(title),40,46);d.setFont("helvetica","normal");d.setFontSize(10);d.setTextColor(110);d.text(t1(sub),40,62);d.setTextColor(0);d.setDrawColor(...ACC);d.setLineWidth(2);d.line(40,70,d.internal.pageSize.getWidth()-40,70)}
+function foot(d){const n=d.getNumberOfPages(),w=d.internal.pageSize.getWidth(),h=d.internal.pageSize.getHeight();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(8);d.setTextColor(120);d.text("Page "+i+" of "+n,w-40,h-20,{align:"right"});d.text(t1(siteTitle+" · exported by "+(me.displayName||me.email)),40,h-20)}}
+$("pdfBtn").addEventListener("click",async()=>{
+  const b=$("pdfBtn"),lbl=b.textContent;b.disabled=true;b.textContent="Building PDF…";
+  try{await getLibs();const{jsPDF}=window.jspdf;const d=new jsPDF({orientation:"landscape",unit:"pt",format:"letter"});
+    const fl=FILTERS.find(f=>f[0]==filter)[1],q=$("q").value.trim();
+    head(d,siteTitle,`${fl}${q?' matching "'+q+'"':""} · ${view.length} jobs · exported ${new Date().toLocaleString()}`);
+    let tA=0,tE=0;
+    const body=view.map(j=>{const a=num(j.amount),e=exp(j);tA+=a;tE+=e;return[t1(j.name||"")+(j.po?"\nPO "+t1(j.po):""),status(j)[1],t1(j.group),t1(j.contact),t1([j.scope||j.type,j.location].filter(Boolean).join(" - ")),fdate(sd(j,"workStart").d),fdate(sd(j,"workDone").d),fdate(sd(j,"invoiceSent").d)+(j.invoiceNo?"\n#"+t1(j.invoiceNo):""),fdate(sd(j,"invoicePaid").d)||(j.estPay?"Est. "+fdate(j.estPay):""),a?money(a):"",e?money(e):"",e&&a?money(a-e)+" ("+Math.round((a-e)/a*100)+"%)":""]});
+    d.autoTable({startY:84,head:[["Job / PO","Status","Group","Contact","Work / location","Start","Completed","Invoiced","Paid","Amount","Expenses","Gross profit"]],body,
+      foot:[["Total","","","","","","","","",money(tA),tE?money(tE):"",""]],
+      styles:{fontSize:8,cellPadding:4,valign:"top"},headStyles:{fillColor:[20,18,16]},footStyles:{fillColor:[245,242,239],textColor:20,fontStyle:"bold"},
+      columnStyles:{0:{cellWidth:110},4:{cellWidth:110},9:{halign:"right"},10:{halign:"right"},11:{halign:"right"}},
+      didParseCell:c=>{if(c.section=="body"&&c.column.index==1){const v=c.cell.raw;c.cell.styles.textColor=v=="Paid"||v=="Closed"?[31,107,58]:v=="Waiting on payment"?[138,106,0]:v=="Needs invoice"?[178,58,18]:[100,100,100];c.cell.styles.fontStyle="bold"}},margin:{left:40,right:40}});
+    foot(d);d.save(`WillScot jobs ${today()}.pdf`);
+  }catch(e){$("sync").textContent="Couldn't build the PDF. Check your connection."}
+  b.disabled=false;b.textContent=lbl;
+});
+$("jobPdf").addEventListener("click",async()=>{
+  const j=jobs.find(x=>x.id==editId);if(!j)return;const b=$("jobPdf");b.disabled=true;
+  try{await getLibs();const{jsPDF}=window.jspdf;const d=new jsPDF({unit:"pt",format:"letter"});const a=num(j.amount),e=exp(j);
+    head(d,j.name||"PO "+(j.po||""),`PO ${j.po||"-"} · ${status(j)[1]} · exported ${new Date().toLocaleString()}`);
+    d.autoTable({startY:84,theme:"plain",styles:{fontSize:10,cellPadding:4},columnStyles:{0:{fontStyle:"bold",cellWidth:150}},
+      body:[["Scope",t1(j.scope)],["Purchasing group",t1(j.group)],["Point of contact",t1(j.contact)],["Type of work",t1(j.type)],["Location",t1(j.location)],["Branch",t1(j.branch)],["Invoice #",t1(j.invoiceNo)],["Expected payment",fdate(j.estPay||"")]].filter(r=>r[1]),margin:{left:40,right:40}});
+    d.autoTable({startY:d.lastAutoTable.finalY+14,head:[["Costs",""]],headStyles:{fillColor:[20,18,16]},styles:{fontSize:10},columnStyles:{1:{halign:"right"}},
+      body:[["Materials",money(num(j.materials))],["Labor",money(num(j.labor))],["In-house inspection",money(num(j.inspection))],["Other expenses",money(num(j.other))],["Expenses total",money(e)],["Job total",money(a)],["Gross profit",e&&a?money(a-e)+" ("+Math.round((a-e)/a*100)+"%)":"-"]],
+      didParseCell:c=>{if(c.section=="body"&&c.row.index>=4)c.cell.styles.fontStyle="bold"},margin:{left:40,right:40}});
+    d.autoTable({startY:d.lastAutoTable.finalY+14,head:[["Checklist","Done","Date"]],headStyles:{fillColor:[20,18,16]},styles:{fontSize:10},
+      body:STAGES.map(([k,l])=>{const s=sd(j,k);return[l,s.x||s.d?"Yes":"",fdate(s.d)]}),margin:{left:40,right:40}});
+    if(j.notes){let y=d.lastAutoTable.finalY+24;if(y>700){d.addPage();y=60}d.setFont("helvetica","bold");d.setFontSize(11);d.text("Notes",40,y);d.setFont("helvetica","normal");d.setFontSize(10);d.text(d.splitTextToSize(t1(j.notes),532),40,y+16)}
+    foot(d);d.save(t1(j.name||"PO "+(j.po||"job")).replace(/[^\w .-]/g,"")+".pdf");
+  }catch(e){$("formMsg").textContent="Couldn't build the PDF. Check your connection."}
+  b.disabled=false;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+rules_version = '2';
+
+// Paste this whole file into Firebase console > Firestore Database > Rules, then click Publish.
+//
+// Roles live in users/{uid}.role:
+//   pending  - signed up, waiting for an admin. Sees nothing.
+//   viewer   - can read jobs and notes.
+//   editor   - can read and change jobs and notes.
+//   admin    - everything an editor can do, plus manage users.
+//   removed  - access taken away. Can't sign up again with the same account.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function userPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+    function role() {
+      return get(userPath()).data.role;
+    }
+    function hasRole(roles) {
+      return signedIn() && exists(userPath()) && role() in roles;
+    }
+    function canView()  { return hasRole(['viewer', 'editor', 'admin']); }
+    function canEdit()  { return hasRole(['editor', 'admin']); }
+    function isAdmin()  { return hasRole(['admin']); }
+
+    // Every saved job or note must say who saved it.
+    function stampedByMe() {
+      return request.resource.data.updatedByUid == request.auth.uid;
+    }
+
+    match /users/{uid} {
+      // You can read your own record; admins can read everyone's.
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // First sign-in: you may create only your own record, and only as "pending".
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == 'pending'
+        && request.resource.data.keys().hasOnly(['email', 'name', 'role', 'createdAt']);
+
+      // Admins can change anyone. Everyone else can change only their own display name.
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']));
+
+      allow delete: if isAdmin();
+    }
+
+    match /jobs/{jobId} {
+      allow read: if canView();
+      allow create: if canEdit() && stampedByMe() && request.resource.data.size() < 40;
+      // Editors change anything. Anyone else (even a Viewer) can fill in exactly the one
+      // detail an open "ask for a job detail" task assigned to them asks for.
+      allow update: if stampedByMe() && request.resource.data.size() < 40
+        && (canEdit() || answersMyTask(jobId));
+      allow delete: if canEdit();
+    }
+
+    function answersMyTask(jobId) {
+      let t = get(/databases/$(database)/documents/tasks/$(request.resource.data.fromTask)).data;
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      let meta = ['fromTask', 'updatedAt', 'updatedBy', 'updatedByUid'];
+      return canView()
+        && t.kind == 'field' && t.status == 'open'
+        && t.assigneeUid == request.auth.uid && t.jobId == jobId
+        && (
+          (t.field in ['inspReq','inspDone','estSent','estOk','poIssued','workStart','workDone',
+                       'invoiceSent','expEntered','expPaid','invoicePaid','sheetDone','jobDone']
+            && changed.hasOnly(meta.concat(['stages']))
+            && request.resource.data.get('stages', {}).diff(resource.data.get('stages', {}))
+                 .affectedKeys().hasOnly([t.field]))
+          || (t.field in ['amount','materials','labor','inspection','other','po','invoiceNo','estPay','location','contact']
+            && changed.hasOnly(meta.concat([t.field])))
+        );
+    }
+
+    match /board/{docId} {
+      allow read: if canView();
+      allow write: if canEdit() && stampedByMe();
+    }
+
+    // Names of approved people, so anyone on the team can pick who gets a task.
+    // Only admins write it (the page keeps it in step with users automatically).
+    match /people/{uid} {
+      allow read: if canView();
+      allow write: if isAdmin();
+    }
+
+    match /tasks/{taskId} {
+      allow read: if canView();
+
+      // Editors and admins create tasks, signed as themselves.
+      allow create: if canEdit() && stampedByMe()
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.size() < 30;
+
+      // Editors and admins can change any task. Whoever a task is assigned to
+      // (even a Viewer) can mark it done, reopen it, or record their answer, and nothing else.
+      allow update: if stampedByMe() && (
+        (canEdit() && request.resource.data.createdByUid == resource.data.createdByUid)
+        || (canView() && resource.data.assigneeUid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'doneAt', 'answer', 'updatedAt', 'updatedBy', 'updatedByUid']))
+      );
+
+      // The person who made it, or an admin, can delete it.
+      allow delete: if isAdmin() || (canEdit() && resource.data.createdByUid == request.auth.uid);
+    }
+
+    // Shared settings, such as the auto-assign rotation. Admins change them;
+    // editors can only move the rotation pointer when they auto-assign a task.
+    match /settings/{docId} {
+      allow read: if canView();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (canEdit() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['next']));
+    }
+
+    // Outgoing emails. The "Trigger Email from Firestore" extension reads this
+    // collection with its own server access and sends each one. The page can only
+    // add a single email to one approved person; nobody can read the queue.
+    match /mail/{mailId} {
+      allow create: if canEdit()
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.toUids is list
+        && request.resource.data.toUids.size() == 1
+        && exists(/databases/$(database)/documents/people/$(request.resource.data.toUids[0]))
+        && request.resource.data.keys().hasOnly(['toUids', 'message', 'createdByUid', 'createdAt'])
+        && request.resource.data.message.keys().hasOnly(['subject', 'text', 'html']);
+      allow read, update, delete: if false;
+    }
+
+    // Anything else is locked.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
