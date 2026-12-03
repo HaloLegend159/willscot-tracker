@@ -62,13 +62,14 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 .po{font-weight:600;overflow-wrap:anywhere}.sub{display:block;font-size:13px;color:var(--mute);font-weight:400}
 .st{display:inline-block;padding:2px 9px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap}
 .s-paid,.s-closed{background:var(--paidbg);color:var(--paid)}.s-inv{background:var(--waitbg);color:var(--wait)}.s-bill{background:var(--billbg);color:var(--bill)}.s-open{background:var(--card);color:var(--mute);border:1px solid var(--line)}.s-lead{background:transparent;color:var(--ink);border:1px dashed var(--mute)}
-@media(min-width:761px){table.stack{table-layout:fixed}.cj{width:25%}.cs{width:118px}.cg{width:56px}.cc{width:15%}.cd{width:78px}.ca{width:108px}.cp{width:112px}
-  #rows td{overflow-wrap:anywhere}#rows .sub.inv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  #rows .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  #rows td{padding-inline:6px}#rows td.num .gp{display:block}}
-body.noamt col.ca,body.nocost col.cp{width:0}
+@media(min-width:901px){table.jt4{table-layout:fixed}}
+#rows td{overflow-wrap:anywhere}#rows td b{font-weight:600}
+#rows .dl span{display:block;white-space:nowrap;font-variant-numeric:tabular-nums}#rows .dl i{font-style:normal;color:var(--mute);font-size:13px;display:inline-block;min-width:4.6em}
+#rows .sub.inv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rows .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+body.noamt table.jt4 col.c-amt{width:0}
 .empty{padding:40px 0;text-align:center;color:var(--mute)}.gp{font-size:13px;color:var(--mute)}
-@media(max-width:760px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(max-width:900px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 .notes textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card);line-height:1.5}
 .notes h2{font-size:28px;margin-bottom:10px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
@@ -178,7 +179,7 @@ body.noamt col.ca,body.nocost col.cp{width:0}
    <select id="sort" aria-label="Sort"><option value="est">Newest estimate first</option><option value="work">Newest work first</option><option value="amt">Largest amount first</option><option value="po">Job name</option></select>
   </div>
   <div class="scroll">
-   <table class="stack"><colgroup><col class="cj"><col class="cs"><col class="cg"><col class="cc"><col class="cd"><col class="cd"><col class="cd"><col class="ca c-amt"><col class="cp c-cost"></colgroup><thead><tr><th>Job</th><th>Status</th><th>Group</th><th>Contact</th><th>Completed</th><th>Invoiced</th><th>Paid</th><th class="num c-amt">Amount</th><th class="num c-cost">Gross profit</th></tr></thead>
+   <table class="stack jt4"><colgroup><col style="width:40%"><col style="width:23%"><col style="width:21%"><col class="c-amt" style="width:16%"></colgroup><thead><tr><th>Job</th><th>Status · contact</th><th>Dates</th><th class="num c-amt">Amount</th></tr></thead>
    <tbody id="rows"></tbody></table>
   </div>
   <div class="empty" id="empty" hidden></div>
@@ -506,7 +507,11 @@ function render(){
   list.sort((a,b)=>{const x=key(a),y=key(b);if(srt=="po")return x.localeCompare(y);if(!x&&y)return 1;if(x&&!y)return -1;return x<y?1:x>y?-1:0});
   view=list;
   $("rows").innerHTML=list.map(j=>{const[s,l]=status(j),e=exp(j),a=num(j.amount),gp=a-e;
-    return `<tr data-id="${esc(j.id)}"><td class="po" data-l="Job">${esc(j.name||j.po)||"—"}<span class="sub">${esc([j.po?"PO "+j.po:"",j.location].filter(Boolean).join(" · "))}</span></td><td data-l="Status"><span class="st s-${s}">${l}</span></td><td data-l="Group">${esc(j.group)}</td><td data-l="Contact"><div class="clamp" title="${esc(j.contact)}">${esc(j.contact)}</div></td><td class="dt" data-l="Completed">${fdate(sd(j,"workDone").d)}</td><td class="dt" data-l="Invoiced">${fdate(sd(j,"invoiceSent").d)}${j.invoiceNo?`<span class="sub inv" title="${esc(j.invoiceNo)}">#${esc(j.invoiceNo)}</span>`:""}</td><td class="dt" data-l="Paid">${fdate(sd(j,"invoicePaid").d)||(j.estPay?`<span class="sub">Est. ${fdate(j.estPay)}</span>`:"")}</td><td class="num c-amt" data-l="Amount">${a?money(a):""}</td><td class="num c-cost" data-l="Gross profit">${e&&a?money(gp)+`<span class="gp"> ${Math.round(gp/a*100)}%</span>`:""}</td></tr>`}).join("");
+    const dl=[["Done",fdate(sd(j,"workDone").d)],["Invoiced",fdate(sd(j,"invoiceSent").d)],["Paid",fdate(sd(j,"invoicePaid").d)],["Est. pay",sd(j,"invoicePaid").d?"":fdate(j.estPay||"")]].filter(x=>x[1]);
+    return `<tr data-id="${esc(j.id)}"><td class="po" data-l="Job">${esc(j.name||j.po)||"—"}<span class="sub">${esc([j.po?"PO "+j.po:"",j.group,j.location].filter(Boolean).join(" · "))}</span></td>`
+     +`<td data-l="Status"><span class="st s-${s}">${l}</span>${j.contact?`<span class="sub clamp" title="${esc(j.contact)}">${esc(j.contact)}</span>`:""}</td>`
+     +`<td data-l="Dates" class="dl">${dl.map(([k,v])=>`<span><i>${k}</i> ${v}</span>`).join("")}${j.invoiceNo?`<span class="sub inv" title="${esc(j.invoiceNo)}">#${esc(j.invoiceNo)}</span>`:""}</td>`
+     +`<td class="num c-amt" data-l="Amount"><b>${a?money(a):""}</b>${e&&a?`<span class="sub c-cost">GP ${money(gp)} · ${Math.round(gp/a*100)}%</span>`:""}</td></tr>`}).join("");
   $("empty").hidden=list.length>0;$("empty").textContent=filter==="lead"?"No leads.":jobs.length?"No jobs match.":(canEdit()?"No jobs yet. Tap New job to add the first one.":"No jobs yet.");
   const uniq=f=>[...new Set(jobs.map(j=>j[f]).filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">`).join("");
   $("groups").innerHTML=uniq("group");$("contacts").innerHTML=uniq("contact");$("types").innerHTML=uniq("type");$("branches").innerHTML=uniq("branch");
@@ -533,7 +538,7 @@ function openJob(id){
 }
 $("stages").addEventListener("change",e=>{if(e.target.type=="date"&&e.target.value)$("c_"+e.target.id.slice(2)).checked=true});
 function closePanels(){$("ov").hidden=true;$("adm").hidden=true;$("tov").hidden=true;$("wov").hidden=true;editId=null;taskId=null}
-$("closeBtn").addEventListener("click",closePanels);$("admClose").addEventListener("click",closePanels);
+$("closeBtn").addEventListener("click",closePanels);$("tClose").addEventListener("click",closePanels);$("admClose").addEventListener("click",closePanels);
 for(const o of["ov","adm","tov","wov"])$(o).addEventListener("click",e=>{if(e.target==$(o))closePanels()});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closePanels()});
 $("addBtn").addEventListener("click",()=>openJob(null));
@@ -714,7 +719,7 @@ function openTask(id,jobId){
   taskId=id;const t=tasks.find(x=>x.id===id)||{};
   const mineOnly=!canEdit();
   $("tTitle").textContent=id?(t.kind==="field"?"Info request":"Task"):"New task";
-  $("tMeta").textContent=id?`From ${t.createdByName||"?"} to ${t.assigneeUid===me.uid?"you":t.assigneeName||"?"}${t.createdAt?" · "+new Date(t.createdAt).toLocaleDateString():""}${t.status==="done"?" · done"+(t.doneAt?" "+new Date(t.doneAt).toLocaleDateString():""):""}`:"";
+  $("tMeta").textContent=id?`From ${t.createdByName||"?"} to ${!t.assigneeUid?"nobody yet (Unassigned)":t.assigneeUid===me.uid?"you":t.assigneeName||"?"}${t.createdAt?" · "+new Date(t.createdAt).toLocaleDateString():""}${t.status==="done"?" · done"+(t.doneAt?" "+new Date(t.doneAt).toLocaleDateString():""):""}`:"";
   const who=people.length?people:[{id:me.uid,name:me.displayName||me.email}];
   $("t_who").innerHTML='<option value="">Unassigned (queue)</option>'+(autoCfg.enabled&&canEdit()?'<option value="__auto">Auto-assign (next in rotation)</option>':"")+who.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.id===me.uid?" (you)":""}</option>`).join("");
   const js=[...jobs].sort((a,b)=>jobLabel(a).localeCompare(jobLabel(b)));
